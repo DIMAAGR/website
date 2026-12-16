@@ -47,3 +47,17 @@ if (process.argv[2]) {
   }
   console.log('Verified M06 batch, observations and receipts.');
 }
+if (process.argv[3]) {
+  const inventory = JSON.parse(fs.readFileSync(process.argv[3],'utf8'));
+  const external = data.apps.filter(a=>a.kind==='Static inspection');
+  const inspected = inventory.packages.filter(p=>p.inspected);
+  assert.equal(external.length,inspected.length);
+  assert.equal(new Set(external.map(a=>a.package)).size,external.length);
+  for (const pkg of inspected) {
+    const card = external.find(a=>a.id===pkg.name);
+    assert.ok(card,pkg.name);
+    assert.equal(pkg.admission,'blocked AET-062');
+    for (const key of ['package','version','sha256']) assert.equal(card[key],pkg[key],pkg.name);
+  }
+  console.log('Matched external package IDs, versions, digests and admission to AET-118.');
+}

@@ -21,4 +21,4 @@ Brand assets are the selected Aether icon and Flux mascot, raster exports of the
 
 Run `node check.mjs` to verify page templates, evidence classifications, filters, homepage demo controls and icon provenance. The overview includes a global portal search and selectable captured probe frames. M06 closed with 5 tasks and 25 criteria verified. The Performance and Evidence pages use batch `20261216-153853-f5779874ca` from AET-118. Keyboard is an additional Input scenario. Observations are single lab runs and do not estimate cold or warm launch percentiles. Post-M06 consolidation is in progress before broader compatibility testing and M07.
 
-From the portal directory, run `node check.mjs ../tasks/evidencias/118/m06-f5779874ca.json` to compare the published observations against the source batch.
+From the portal directory, run `node check.mjs ../tasks/evidencias/118/m06-f5779874ca.json ../tasks/evidencias/118/inventory.json` to verify the source batch and every external package ID, version, SHA-256 and admission status.
