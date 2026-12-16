@@ -67,8 +67,9 @@ assert.ok(performance.includes('20 paired trials'));
 for(const row of data.hostOperations) assert.ok(performance.includes(row.median.toFixed(3)+' ms'));
 if(process.argv[4]) assert.deepEqual(data.hostOperations,measurements(process.argv[4]));
 if(process.argv[4]) assert.deepEqual(data.counterTrials,counterTrials(process.argv[4]));
-assert.equal(new Set(data.counterTrials.map(r=>r.batch)).size,5);
+assert.equal(new Set(data.counterTrials.map(r=>r.batch)).size,8);
 for(const r of data.counterTrials) {
   assert.ok(performance.includes(r.batch));
+  assert.ok(!performance.includes("undefined</td>"));
   assert.ok(performance.includes((r.first_ms/1000).toFixed(2)+' s'));
 }

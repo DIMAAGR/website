@@ -25,4 +25,4 @@ From the portal directory, run `node check.mjs ../tasks/evidencias/118/m06-f5779
 
 To update the isolated operation measurements from the post-M06 laboratory, run `node update_host_metrics.mjs ../tasks/evidencias/043/host-gates.jsonl`. Pass that JSONL file as the third argument after the M06 and inventory paths in `node check.mjs` to recompute medians and p95. The portal retains the M06 reference revision for its graphical evidence.
 
-The same command reads the four adjacent public-*.jsonl files. The Counter table contains only supervised sessions with presentation receipts. The linked lab notes include failures and timing boundaries.
+The same command reads the seven adjacent public-*.jsonl files. The Counter table contains only supervised sessions with presentation receipts. The linked lab notes include failures and timing boundaries.

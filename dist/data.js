@@ -1085,6 +1085,36 @@ window.AETHER_DATA = {
       "scan_ms": 296,
       "first_ms": 25221.606,
       "drops": 6
+    },
+    {
+      "source": "public-preflight.jsonl",
+      "variant": "preflight",
+      "batch": "365d1b02d0",
+      "cached": 16,
+      "system_count": 18,
+      "scan_ms": 231,
+      "first_ms": 17015.436,
+      "drops": 1
+    },
+    {
+      "source": "public-storage-dispatch.jsonl",
+      "variant": "storage-dispatch",
+      "batch": "2aaec0a8a3",
+      "cached": 16,
+      "system_count": 18,
+      "scan_ms": 216,
+      "first_ms": 14120.338,
+      "drops": 1
+    },
+    {
+      "source": "public-focus.jsonl",
+      "variant": "focus",
+      "batch": "c04d30c352",
+      "cached": 16,
+      "system_count": 18,
+      "scan_ms": 225,
+      "first_ms": 13926.652,
+      "drops": 1
     }
   ]
 };

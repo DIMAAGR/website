@@ -21,7 +21,7 @@ export function measurements(file) {
 }
 
 export function counterTrials(file) {
-  const variants = ['before-cache','directory-cache','apfs','renderer'];
+  const variants = ['before-cache','directory-cache','apfs','renderer','preflight','storage-dispatch','focus'];
   return variants.flatMap(variant=>{
     const source='public-'+variant+'.jsonl';
     const lines=fs.readFileSync(path.join(path.dirname(file),source),'utf8').trim().split('\n');
