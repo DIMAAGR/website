@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import {pathToFileURL} from 'node:url';
 
@@ -19,9 +20,26 @@ export function measurements(file) {
   });
 }
 
+export function counterTrials(file) {
+  const variants = ['before-cache','directory-cache','apfs','renderer'];
+  return variants.flatMap(variant=>{
+    const source='public-'+variant+'.jsonl';
+    const lines=fs.readFileSync(path.join(path.dirname(file),source),'utf8').trim().split('\n');
+    return lines.map(line=>{
+      const {batch,resources:r,cached,system_count,scan_ms,ms}=JSON.parse(line);
+      assert.match(batch,/^[a-f0-9]{10}$/);
+      assert.ok(r.revoked && r.withdrawn && r.started===r.reaped && !r.forced && !r.unmatched);
+      assert.ok(r.presentations>0 && ms['session.prepare']===0 && ms['metal.presented']>ms['activity.spawn']);
+      assert.ok(Number.isInteger(cached) && cached<=system_count && scan_ms>0);
+      return {source,variant,batch,cached,system_count,scan_ms,first_ms:ms['metal.presented'],drops:r.drops};
+    });
+  });
+}
+
 if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const data=JSON.parse(fs.readFileSync('dist/data.json','utf8'));
   data.hostOperations=measurements(process.argv[2]);
+  data.counterTrials=counterTrials(process.argv[2]);
   const snapshot=JSON.stringify(data,null,2);
   fs.writeFileSync('dist/data.json',snapshot+'\n');
   fs.writeFileSync('dist/data.js','window.AETHER_DATA = '+snapshot+';\n');

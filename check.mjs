@@ -61,8 +61,14 @@ if (process.argv[3]) {
   }
   console.log('Matched external package IDs, versions, digests and admission to AET-118.');
 }
-import {measurements} from './update_host_metrics.mjs';
+import {measurements,counterTrials} from './update_host_metrics.mjs';
 const performance = vm.runInContext('performance()',context);
 assert.ok(performance.includes('20 paired trials'));
 for(const row of data.hostOperations) assert.ok(performance.includes(row.median.toFixed(3)+' ms'));
 if(process.argv[4]) assert.deepEqual(data.hostOperations,measurements(process.argv[4]));
+if(process.argv[4]) assert.deepEqual(data.counterTrials,counterTrials(process.argv[4]));
+assert.equal(new Set(data.counterTrials.map(r=>r.batch)).size,5);
+for(const r of data.counterTrials) {
+  assert.ok(performance.includes(r.batch));
+  assert.ok(performance.includes((r.first_ms/1000).toFixed(2)+' s'));
+}

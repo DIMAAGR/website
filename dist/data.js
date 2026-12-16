@@ -1034,5 +1034,57 @@ window.AETHER_DATA = {
       "median": 3.195,
       "p95": 3.386
     }
+  ],
+  "counterTrials": [
+    {
+      "source": "public-before-cache.jsonl",
+      "variant": "before-cache",
+      "batch": "fdcfac0884",
+      "cached": 11,
+      "system_count": 18,
+      "scan_ms": 650,
+      "first_ms": 15870.113,
+      "drops": 1
+    },
+    {
+      "source": "public-before-cache.jsonl",
+      "variant": "before-cache",
+      "batch": "e2a5e9170d",
+      "cached": 11,
+      "system_count": 18,
+      "scan_ms": 650,
+      "first_ms": 14994.097,
+      "drops": 0
+    },
+    {
+      "source": "public-directory-cache.jsonl",
+      "variant": "directory-cache",
+      "batch": "45d3787281",
+      "cached": 15,
+      "system_count": 18,
+      "scan_ms": 463,
+      "first_ms": 17749.892,
+      "drops": 1
+    },
+    {
+      "source": "public-apfs.jsonl",
+      "variant": "apfs",
+      "batch": "23e3e8277e",
+      "cached": 16,
+      "system_count": 18,
+      "scan_ms": 238,
+      "first_ms": 21284.785,
+      "drops": 0
+    },
+    {
+      "source": "public-renderer.jsonl",
+      "variant": "renderer",
+      "batch": "0059f6924e",
+      "cached": 16,
+      "system_count": 18,
+      "scan_ms": 296,
+      "first_ms": 25221.606,
+      "drops": 6
+    }
   ]
 };
