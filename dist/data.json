@@ -1012,5 +1012,27 @@
         "workers": 44
       }
     ]
-  }
+  },
+  "hostOperations": [
+    {
+      "mode": "inode-cli",
+      "median": 11.201,
+      "p95": 23.416
+    },
+    {
+      "mode": "inode-native",
+      "median": 0.135,
+      "p95": 0.344
+    },
+    {
+      "mode": "ready-poll",
+      "median": 32.872,
+      "p95": 35.284
+    },
+    {
+      "mode": "ready-kqueue",
+      "median": 3.195,
+      "p95": 3.386
+    }
+  ]
 }
