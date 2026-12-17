@@ -943,6 +943,11 @@ window.AETHER_DATA = {
   ],
   "commits": [
     {
+      "hash": "452d8eb",
+      "date": "2026-12-17",
+      "subject": "Align 147 engineering tasks with the roadmap and publish Post-M06 evidence"
+    },
+    {
       "hash": "8366388",
       "date": "2026-12-16",
       "subject": "Close M06 after 43 graphical cases, 32 M05 cases and the M00 baseline"
@@ -1116,5 +1121,121 @@ window.AETHER_DATA = {
       "first_ms": 13926.652,
       "drops": 1
     }
+  ],
+  "postM06": [
+    [
+      "AET-119",
+      "Native window authority",
+      "In progress",
+      124
+    ],
+    [
+      "AET-125",
+      "On-demand capabilities",
+      "In progress",
+      130
+    ],
+    [
+      "AET-130",
+      "Core consolidation",
+      "In progress",
+      135
+    ],
+    [
+      "AET-132",
+      "Public launch path",
+      "In progress",
+      137
+    ],
+    [
+      "AET-133",
+      "Counter execution trace",
+      "Completed",
+      138
+    ],
+    [
+      "AET-134",
+      "Launch without global boot",
+      "In progress",
+      139
+    ],
+    [
+      "AET-135",
+      "Remove auxiliary ART",
+      "In progress",
+      140
+    ],
+    [
+      "AET-136",
+      "Worker activation",
+      "In progress",
+      141
+    ],
+    [
+      "AET-137",
+      "Click latency",
+      "In progress",
+      142
+    ],
+    [
+      "AET-138",
+      "Private WAL and revocation",
+      "Investigating",
+      143
+    ],
+    [
+      "AET-139",
+      "Protected storage and Keystore",
+      "In progress",
+      144
+    ],
+    [
+      "AET-140",
+      "SystemServer dependencies",
+      "In progress",
+      145
+    ],
+    [
+      "AET-141",
+      "Reuse and redundant work",
+      "In progress",
+      146
+    ],
+    [
+      "AET-142",
+      "Input and resizing",
+      "In progress",
+      147
+    ],
+    [
+      "AET-143",
+      "Frame pacing and idle costs",
+      "In progress",
+      148
+    ],
+    [
+      "AET-144",
+      "Service sharing",
+      "Investigating",
+      149
+    ],
+    [
+      "AET-145",
+      "Buffer transport",
+      "Investigating",
+      150
+    ],
+    [
+      "AET-146",
+      "Scaling and memory pressure",
+      "Planned",
+      151
+    ],
+    [
+      "AET-147",
+      "Dashboard and CLI",
+      "Planned",
+      152
+    ]
   ]
 };

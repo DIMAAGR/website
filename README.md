@@ -1,6 +1,6 @@
 # Aether portal
 
-A static, responsive engineering portal containing the English evidence snapshot from December 16, 2026. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
+A static, responsive engineering portal containing the December 17, 2026 roadmap and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
 
 ## Serve
 

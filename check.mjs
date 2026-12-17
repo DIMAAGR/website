@@ -31,6 +31,12 @@ vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
 const roadmap = vm.runInContext('development()',context);
 for (const label of ['Post-M06','7 / 12','5 / 5','25/25 criteria']) assert.ok(roadmap.includes(label),label);
+assert.ok(roadmap.includes('1/19'));
+assert.equal(new Set(data.postM06.map(row=>row[3])).size,19);
+for (const [id,,state,issue] of data.postM06) {
+ assert.ok(roadmap.includes('/issues/'+issue+'"'), id);
+ assert.ok(roadmap.includes(state),state);
+}
 const rows = vm.runInContext('graphicsRows()',context);
 assert.equal(data.graphics.samples.length,5);
 for (const sample of data.graphics.samples) assert.ok(rows.includes(sample.seconds.toFixed(3)+' s'));
