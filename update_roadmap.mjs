@@ -1,0 +1,79 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+const groups = [
+  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Track startup and gesture latency.'],
+  ['Audio & playback', 'Play, pause, seek and recover audio focus. Confirm that playback stops and resources are released.'],
+  ['Files & documents', 'Open, edit and reopen documents. Revoke URI access during a read and verify isolation.'],
+  ['Editing & productivity', 'Preserve selections, edits and local state across restarts. Compare typing and reopening with and without cache.'],
+  ['Connectivity & catalogues', 'Browse a catalogue, cancel transfers and handle network loss without leaking data between sessions.'],
+  ['Graphics, video & Flutter', 'Present a Flutter release build, compare frame pacing and verify video playback during resize.'],
+  ['Capture & sensors', 'Grant, deny and revoke access to cameras, microphones and sensors. Verify that observers stop.'],
+  ['Maps & location', 'Follow synthetic routes with location available, unavailable and revoked. Measure update costs.'],
+  ['Communication & background work', 'Check notifications, cancellation and recovery after suspension. Measure idle memory and energy.'],
+  ['Web & final integration', 'Distinguish external links, custom tabs and embedded content. Replay earlier workflows across all three regimes, the CLI and Studio.']
+];
+const states = [
+  ['Concluída. Encerrada sem ganho','Closed without improvement'],
+  ['Concluída','Completed'],['Em andamento','In progress'],['Em investigação','Investigating'],
+  ['Planejada','Planned'],['Condicional','Conditional'],['Adiada','Deferred'],['Bloqueada','Blocked']
+];
+
+export function roadmap(root){
+  const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+  const links=JSON.parse(read('target/roadmap/links.json'));
+  const titles=Object.fromEntries(read('.github/roadmap/titles.tsv').trim().split(/\r?\n/).map(line=>{
+    const [number,title]=line.split('\t');
+    return ['AET-'+number,title];
+  }));
+  const tracker=read('MARCOS.md');
+  const source=read('docs/roadmap/coortes-pos-m06.md');
+  const packages=new Set(), issues=new Set();
+  function tasks(id){
+    const section=tracker.split('## '+id+' · ')[1]?.split('\n## ')[0];
+    assert.ok(section,id);
+    const items=[...section.matchAll(/^\| \[(AET-\d+)\]\(tasks\/([^)]+)\) · .*? \| ([^|]+)/gm)].map(([,key,file,status])=>{
+      const issue=links[key], state=states.find(([start])=>status.startsWith(start))?.[1];
+      assert.ok(titles[key] && state && Number.isSafeInteger(issue) && issue>0,key);
+      assert.ok(!issues.has(issue),key);
+      issues.add(issue);
+      return [key,titles[key],state,issue,file];
+    });
+    const totals=tracker.split('\n').find(l=>l.startsWith('| '+id+' · ')||l.startsWith('| **'+id+' · '))?.match(/(\d+) de (\d+) \|$/);
+    assert.equal(items.length,Number(totals?.[2]),id);
+    assert.equal(items.filter(t=>t[2]==='Completed'||t[2]==='Closed without improvement').length,Number(totals[1]),id);
+    return items;
+  }
+  const postM06=tasks('Pós-M06');
+  const cohorts=groups.map(([title,goal],i)=>{
+    const id='M'+String(i+7).padStart(2,'0');
+    const section=source.split('## '+id+' · ')[1]?.split('\n## ')[0];
+    assert.ok(section,id);
+    const candidates=section.split('\n').filter(l=>/^\| \d+ \|/.test(l)).map(line=>{
+      const [,number,label,key,version,abi]=line.split('|').map(x=>x.trim());
+      const pkg=key.slice(1,-1);
+      assert.equal(Number(number),packages.size+1);
+      assert.match(pkg,/^[\w.]+$/);
+      assert.ok(!packages.has(pkg),pkg);
+      packages.add(pkg);
+      const name=label.match(/^\[([^\]]+)\]/)?.[1];
+      assert.ok(name && label.includes('](https://f-droid.org/packages/'+pkg+'/)') && version,pkg);
+      assert.ok(['ARM64','Sem indicação'].includes(abi));
+      return {name,package:pkg,version,abi:abi==='ARM64'?abi:'Unspecified',flutter:label.includes('[Flutter]')};
+    });
+    assert.equal(candidates.length,10,id);
+    return {id,title,goal,tasks:tasks(id),candidates};
+  });
+  return {postM06,cohorts};
+}
+
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
+  const root=process.argv[2]||'..';
+  const data=JSON.parse(fs.readFileSync('dist/data.json','utf8'));
+  Object.assign(data,roadmap(root));
+  const snapshot=JSON.stringify(data,null,2);
+  fs.writeFileSync('dist/data.json',snapshot+'\n');
+  fs.writeFileSync('dist/data.js','window.AETHER_DATA = '+snapshot+';\n');
+}

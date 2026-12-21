@@ -30,12 +30,46 @@ const snapshot = {window:{}};
 vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
 const roadmap = vm.runInContext('development()',context);
-for (const label of ['Post-M06','7 / 12','5 / 5','25/25 criteria']) assert.ok(roadmap.includes(label),label);
-assert.ok(roadmap.includes('1/19'));
-assert.equal(new Set(data.postM06.map(row=>row[3])).size,19);
-for (const [id,,state,issue] of data.postM06) {
- assert.ok(roadmap.includes('/issues/'+issue+'"'), id);
- assert.ok(roadmap.includes(state),state);
+for(const label of ['Post-M06','Shared foundation','7 / 17','5/5','25/25 criteria','2/22','100']) assert.ok(roadmap.includes(label),label);
+assert.equal(data.postM06.length,22);
+assert.equal(data.cohorts.length,10);
+const planned=new Set(), issues=new Set(), tasks=new Set();
+for(const [i,c] of data.cohorts.entries()){
+  assert.equal(c.id,'M'+String(i+7).padStart(2,'0'));
+  assert.equal(c.candidates.length,10,c.id);
+  const selected=vm.runInContext("development('cohort="+c.id+"')",context);
+  assert.match(selected,new RegExp('<details id="milestone-'+c.id+'"[^>]+ open>'));
+  assert.ok(selected.includes(c.goal),c.id);
+  for(const a of c.candidates){
+    assert.ok(!planned.has(a.package),a.package);
+    planned.add(a.package);
+    assert.ok(selected.includes('https://f-droid.org/packages/'+a.package+'/'),a.package);
+    assert.ok(selected.includes(a.version),a.version);
+  }
+}
+assert.equal(planned.size,100);
+assert.equal(data.cohorts.flatMap(c=>c.candidates).filter(a=>a.flutter).length,6);
+assert.ok(data.cohorts[0].candidates.some(a=>a.package==='org.fossify.math'));
+assert.ok(data.cohorts[1].candidates.some(a=>a.package==='org.fossify.musicplayer'));
+for(const [id,,state,issue,file] of [...data.postM06,...data.cohorts.flatMap(c=>c.tasks)]){
+  assert.ok(!tasks.has(id)&&!issues.has(issue),id);
+  tasks.add(id);
+  issues.add(issue);
+  assert.ok(Number.isSafeInteger(issue)&&issue>0,id);
+  assert.ok(file.startsWith(id.slice(4)+'-'),file);
+  assert.ok(roadmap.includes('/issues/'+issue+'"'),id);
+  assert.ok(roadmap.includes(state),state);
+}
+assert.equal(issues.size,85);
+vm.runInContext("$('#search-query').value='org.fossify.math';searchResults()",context);
+assert.ok(nodes.get('#search-results').innerHTML.includes('#/development?cohort=M07'));
+assert.ok(!vm.runInContext('compatibility()',context).includes('10 candidate apps'));
+console.log('Shared foundation, 10 cohorts, 100 distinct candidates, 85 issue links and candidate search checked.');
+if(process.argv[5]){
+  const {roadmap:build}=await import('./update_roadmap.mjs');
+  const root=process.argv[5];
+  assert.deepEqual(build(root),{postM06:data.postM06,cohorts:data.cohorts});
+  console.log('Matched task counts, issue IDs and candidates to Aether source files.');
 }
 const rows = vm.runInContext('graphicsRows()',context);
 assert.equal(data.graphics.samples.length,5);
