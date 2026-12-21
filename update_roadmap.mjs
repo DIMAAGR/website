@@ -4,16 +4,16 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const groups = [
-  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Track startup and gesture latency.'],
-  ['Audio & playback', 'Play, pause, seek and recover audio focus. Confirm that playback stops and resources are released.'],
-  ['Files & documents', 'Open, edit and reopen documents. Revoke URI access during a read and verify isolation.'],
-  ['Editing & productivity', 'Preserve selections, edits and local state across restarts. Compare typing and reopening with and without cache.'],
-  ['Connectivity & catalogues', 'Browse a catalogue, cancel transfers and handle network loss without leaking data between sessions.'],
-  ['Graphics, video & Flutter', 'Present a Flutter release build, compare frame pacing and verify video playback during resize.'],
-  ['Capture & sensors', 'Grant, deny and revoke access to cameras, microphones and sensors. Verify that observers stop.'],
-  ['Maps & location', 'Follow synthetic routes with location available, unavailable and revoked. Measure update costs.'],
-  ['Communication & background work', 'Check notifications, cancellation and recovery after suspension. Measure idle memory and energy.'],
-  ['Web & final integration', 'Distinguish external links, custom tabs and embedded content. Replay earlier workflows across all three regimes, the CLI and Studio.']
+  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency.'],
+  ['Audio & playback', 'Play, pause, seek and recover audio focus. Interrupt speech synthesis. Confirm that playback stops and resources are released.'],
+  ['Files & documents', 'Open, edit and reopen documents. Inspect test intents and revoke URI access during a read.'],
+  ['Editing & productivity', 'Preserve selections, edits and local state across restarts. Test keyboard and autofill providers with synthetic data.'],
+  ['Connectivity & catalogues', 'Browse a catalogue, discover a local peer, cancel transfers and handle network loss without leaking data between sessions.'],
+  ['Graphics, video & Flutter', 'Present a Flutter release build, compare frame pacing and verify video playback during resize. Revoke test surface capture.'],
+  ['Capture & sensors', 'Grant, deny and revoke access to cameras, microphones, sensors and simulated BLE peripherals. Verify that observers stop.'],
+  ['Maps & location', 'Follow synthetic routes with location available, unavailable and revoked. Check GNSS callbacks and measure update costs.'],
+  ['Communication & background work', 'Check notifications, cancellation and recovery after suspension. Exercise simulated calls and measure idle memory and energy.'],
+  ['Web & final integration', 'Distinguish external links, custom tabs and embedded content with a dedicated WebView diagnostic. Replay earlier workflows across all three regimes, the CLI and Studio.']
 ];
 const states = [
   ['Concluída. Encerrada sem ganho','Closed without improvement'],

@@ -1126,7 +1126,7 @@ window.AETHER_DATA = {
     {
       "id": "M07",
       "title": "Installation & local navigation",
-      "goal": "Install a package, open Calculator, follow nested screens and return with the calculation intact. Track startup and gesture latency.",
+      "goal": "Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency.",
       "tasks": [
         [
           "AET-172",
@@ -1341,10 +1341,10 @@ window.AETHER_DATA = {
           "flutter": true
         },
         {
-          "name": "Unit Converter Ultimate",
-          "package": "com.physphil.android.unitconverterultimate",
-          "version": "5.7.3 (50703)",
-          "abi": "Unspecified",
+          "name": "Fossify Notes Beta",
+          "package": "org.fossify.notes",
+          "version": "1.7.0 (13)",
+          "abi": "ARM64",
           "flutter": false
         },
         {
@@ -1380,7 +1380,7 @@ window.AETHER_DATA = {
     {
       "id": "M08",
       "title": "Audio & playback",
-      "goal": "Play, pause, seek and recover audio focus. Confirm that playback stops and resources are released.",
+      "goal": "Play, pause, seek and recover audio focus. Interrupt speech synthesis. Confirm that playback stops and resources are released.",
       "tasks": [
         [
           "AET-173",
@@ -1455,10 +1455,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Phonograph Plus",
-          "package": "player.phonograph.plus",
-          "version": "1.12.1 (1121)",
-          "abi": "ARM64",
+          "name": "TTS Util",
+          "package": "com.danefinlay.ttsutil",
+          "version": "4.1.1 (10)",
+          "abi": "Unspecified",
           "flutter": false
         },
         {
@@ -1501,7 +1501,7 @@ window.AETHER_DATA = {
     {
       "id": "M09",
       "title": "Files & documents",
-      "goal": "Open, edit and reopen documents. Revoke URI access during a read and verify isolation.",
+      "goal": "Open, edit and reopen documents. Inspect test intents and revoke URI access during a read.",
       "tasks": [
         [
           "AET-174",
@@ -1625,10 +1625,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Chaka Book Reader",
-          "package": "net.timelegend.chaka.viewer.app",
-          "version": "1.27.1a.29 (1754)",
-          "abi": "ARM64",
+          "name": "Intent Intercept",
+          "package": "de.k3b.android.intentintercept",
+          "version": "4.1.0 (408)",
+          "abi": "Unspecified",
           "flutter": false
         }
       ]
@@ -1636,7 +1636,7 @@ window.AETHER_DATA = {
     {
       "id": "M10",
       "title": "Editing & productivity",
-      "goal": "Preserve selections, edits and local state across restarts. Compare typing and reopening with and without cache.",
+      "goal": "Preserve selections, edits and local state across restarts. Test keyboard and autofill providers with synthetic data.",
       "tasks": [
         [
           "AET-175",
@@ -1711,9 +1711,9 @@ window.AETHER_DATA = {
       ],
       "candidates": [
         {
-          "name": "Fossify Notes Beta",
-          "package": "org.fossify.notes",
-          "version": "1.7.0 (13)",
+          "name": "AnySoftKeyboard",
+          "package": "com.menny.android.anysoftkeyboard",
+          "version": "1.13.8175 (8175)",
           "abi": "ARM64",
           "flutter": false
         },
@@ -1739,10 +1739,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Notally · Minimalist Notes",
-          "package": "com.omgodse.notally",
-          "version": "6.2 (57)",
-          "abi": "Unspecified",
+          "name": "KeePassDX Passkey Vault",
+          "package": "com.kunzisoft.keepass.libre",
+          "version": "4.6.2 (46200)",
+          "abi": "ARM64",
           "flutter": false
         },
         {
@@ -1778,14 +1778,14 @@ window.AETHER_DATA = {
           "package": "online.xournal.mobile",
           "version": "1.1.11 (27)",
           "abi": "ARM64",
-          "flutter": false
+          "flutter": true
         }
       ]
     },
     {
       "id": "M11",
       "title": "Connectivity & catalogues",
-      "goal": "Browse a catalogue, cancel transfers and handle network loss without leaking data between sessions.",
+      "goal": "Browse a catalogue, discover a local peer, cancel transfers and handle network loss without leaking data between sessions.",
       "tasks": [
         [
           "AET-176",
@@ -1839,10 +1839,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "F-Droid Basic",
-          "package": "org.fdroid.basic",
-          "version": "2.1.0-alpha1 (2001001)",
-          "abi": "ARM64",
+          "name": "F-Droid Nearby",
+          "package": "org.fdroid.nearby",
+          "version": "0.1 (2)",
+          "abi": "Unspecified",
           "flutter": false
         },
         {
@@ -1906,7 +1906,7 @@ window.AETHER_DATA = {
     {
       "id": "M12",
       "title": "Graphics, video & Flutter",
-      "goal": "Present a Flutter release build, compare frame pacing and verify video playback during resize.",
+      "goal": "Present a Flutter release build, compare frame pacing and verify video playback during resize. Revoke test surface capture.",
       "tasks": [
         [
           "AET-177",
@@ -1981,10 +1981,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Tux Paint",
-          "package": "org.tuxpaint",
-          "version": "0.9.35 (9350)",
-          "abi": "ARM64",
+          "name": "Screenshot Tile (NoRoot)",
+          "package": "com.github.cvzi.screenshottile",
+          "version": "2.21.4 (150)",
+          "abi": "Unspecified",
           "flutter": false
         },
         {
@@ -2027,7 +2027,7 @@ window.AETHER_DATA = {
     {
       "id": "M13",
       "title": "Capture & sensors",
-      "goal": "Grant, deny and revoke access to cameras, microphones and sensors. Verify that observers stop.",
+      "goal": "Grant, deny and revoke access to cameras, microphones, sensors and simulated BLE peripherals. Verify that observers stop.",
       "tasks": [
         [
           "AET-178",
@@ -2130,10 +2130,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Sensors Sandbox",
-          "package": "com.mustafaali.sensorssandbox",
-          "version": "1.8 (8)",
-          "abi": "Unspecified",
+          "name": "Gadgetbridge",
+          "package": "nodomain.freeyourgadget.gadgetbridge",
+          "version": "2026.11.1 (257)",
+          "abi": "ARM64",
           "flutter": false
         },
         {
@@ -2155,7 +2155,7 @@ window.AETHER_DATA = {
     {
       "id": "M14",
       "title": "Maps & location",
-      "goal": "Follow synthetic routes with location available, unavailable and revoked. Measure update costs.",
+      "goal": "Follow synthetic routes with location available, unavailable and revoked. Check GNSS callbacks and measure update costs.",
       "tasks": [
         [
           "AET-179",
@@ -2251,10 +2251,10 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Transportr - Public Transit",
-          "package": "de.grobox.liberario",
-          "version": "2.2.7 (131)",
-          "abi": "ARM64",
+          "name": "GPS Cockpit",
+          "package": "org.woheller69.gpscockpit",
+          "version": "3.0 (300)",
+          "abi": "Unspecified",
           "flutter": false
         },
         {
@@ -2269,7 +2269,7 @@ window.AETHER_DATA = {
     {
       "id": "M15",
       "title": "Communication & background work",
-      "goal": "Check notifications, cancellation and recovery after suspension. Measure idle memory and energy.",
+      "goal": "Check notifications, cancellation and recovery after suspension. Exercise simulated calls and measure idle memory and energy.",
       "tasks": [
         [
           "AET-180",
@@ -2337,9 +2337,9 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "Thunderbird: Free Your Inbox",
-          "package": "net.thunderbird.android",
-          "version": "26.1 (36)",
+          "name": "Fossify Phone",
+          "package": "org.fossify.phone",
+          "version": "1.11.1 (22)",
           "abi": "ARM64",
           "flutter": false
         },
@@ -2390,7 +2390,7 @@ window.AETHER_DATA = {
     {
       "id": "M16",
       "title": "Web & final integration",
-      "goal": "Distinguish external links, custom tabs and embedded content. Replay earlier workflows across all three regimes, the CLI and Studio.",
+      "goal": "Distinguish external links, custom tabs and embedded content with a dedicated WebView diagnostic. Replay earlier workflows across all three regimes, the CLI and Studio.",
       "tasks": [
         [
           "AET-181",
@@ -2451,9 +2451,9 @@ window.AETHER_DATA = {
           "flutter": false
         },
         {
-          "name": "FOSS Browser",
-          "package": "de.baumann.browser",
-          "version": "25.2 (162)",
+          "name": "CanIWebView",
+          "package": "com.caniwebview.android",
+          "version": "1.1.0 (1100)",
           "abi": "Unspecified",
           "flutter": false
         },

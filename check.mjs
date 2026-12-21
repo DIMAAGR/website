@@ -50,7 +50,12 @@ for(const [i,c] of data.cohorts.entries()){
   }
 }
 assert.equal(planned.size,100);
-assert.equal(data.cohorts.flatMap(c=>c.candidates).filter(a=>a.flutter).length,6);
+const portfolio=data.cohorts.flatMap(c=>c.candidates);
+assert.equal(portfolio.filter(a=>a.flutter).length,7);
+assert.equal(portfolio.filter(a=>a.abi==='ARM64').length,79);
+assert.equal(portfolio[5].package,'org.fossify.notes');
+assert.equal(portfolio[30].package,'com.menny.android.anysoftkeyboard');
+assert.ok(portfolio[39].flutter);
 assert.ok(data.cohorts[0].candidates.some(a=>a.package==='org.fossify.math'));
 assert.ok(data.cohorts[1].candidates.some(a=>a.package==='org.fossify.musicplayer'));
 for(const [id,,state,issue,file] of data.cohorts.flatMap(c=>c.tasks)){
