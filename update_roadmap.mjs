@@ -23,7 +23,7 @@ const states = [
 
 export function roadmap(root){
   const read=p=>fs.readFileSync(path.join(root,p),'utf8');
-  const links=JSON.parse(read('target/roadmap/links.json'));
+  const links=JSON.parse(read('.github/roadmap/issue-links.json'));
   const titles=Object.fromEntries(read('.github/roadmap/titles.tsv').trim().split(/\r?\n/).map(line=>{
     const [number,title]=line.split('\t');
     return ['AET-'+number,title];
@@ -46,7 +46,6 @@ export function roadmap(root){
     assert.equal(items.filter(t=>t[2]==='Completed'||t[2]==='Closed without improvement').length,Number(totals[1]),id);
     return items;
   }
-  const postM06=tasks('Pós-M06');
   const cohorts=groups.map(([title,goal],i)=>{
     const id='M'+String(i+7).padStart(2,'0');
     const section=source.split('## '+id+' · ')[1]?.split('\n## ')[0];
@@ -66,12 +65,13 @@ export function roadmap(root){
     assert.equal(candidates.length,10,id);
     return {id,title,goal,tasks:tasks(id),candidates};
   });
-  return {postM06,cohorts};
+  return {cohorts};
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
   const root=process.argv[2]||'..';
   const data=JSON.parse(fs.readFileSync('dist/data.json','utf8'));
+  delete data.postM06;
   Object.assign(data,roadmap(root));
   const snapshot=JSON.stringify(data,null,2);
   fs.writeFileSync('dist/data.json',snapshot+'\n');
