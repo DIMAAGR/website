@@ -1126,7 +1126,7 @@
     {
       "id": "M07",
       "title": "Installation & local navigation",
-      "goal": "Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency.",
+      "goal": "Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency. Closing M07 also requires at least 18 distinct apps rated Perfect with aether run on QuickCore.",
       "tasks": [
         [
           "AET-172",
@@ -1520,7 +1520,7 @@
         [
           "AET-077",
           "Associate APK and AET files on macOS and confirm installs",
-          "Planned",
+          "In progress",
           80,
           "077-tipos-e-instalador-macos.md"
         ],

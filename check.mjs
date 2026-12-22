@@ -35,6 +35,7 @@ assert.equal(vm.runInContext('roadmapRows().length',context),17);
 assert.ok(!roadmap.includes('milestone-Post-M06') && !('postM06' in data));
 assert.ok(roadmap.includes('id="milestone-M07" class="milestone current"'));
 assert.equal(data.cohorts.length,10);
+assert.ok(roadmap.includes('at least 18 distinct apps rated Perfect with aether run on QuickCore'));
 const planned=new Set(), issues=new Set(), tasks=new Set();
 for(const [i,c] of data.cohorts.entries()){
   assert.equal(c.id,'M'+String(i+7).padStart(2,'0'));

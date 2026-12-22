@@ -4,7 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const groups = [
-  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency.'],
+  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency. Closing M07 also requires at least 18 distinct apps rated Perfect with aether run on QuickCore.'],
   ['Audio & playback', 'Play, pause, seek and recover audio focus. Interrupt speech synthesis. Confirm that playback stops and resources are released.'],
   ['Files & documents', 'Open, edit and reopen documents. Inspect test intents and revoke URI access during a read.'],
   ['Editing & productivity', 'Preserve selections, edits and local state across restarts. Test keyboard and autofill providers with synthetic data.'],
