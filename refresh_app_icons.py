@@ -23,6 +23,12 @@ raster = {
     "LatinIME": "res/drawable-xxxhdpi-v4/ic_launcher_keyboard.png",
     "Settings": "res/mipmap-xxxhdpi-v4/ic_launcher_settings.png",
 }
+# Raster launcher icons of the third-party APKs that carry one. The others only have vectors.
+third_party = {
+    "org.solovyev.android.calculator": "res/5p1.png",
+    "de.justquitstudios.fluttermcsweepy": "res/tP.png",
+}
+raster |= third_party
 # Original foreground PNG and exact background color resolved from adaptive-icon resource XML.
 adaptive = {
     "DocumentsUI": ("res/mipmap-xxxhdpi-v4/ic_launcher_icon_foreground.png", "#4688f2"),
@@ -42,7 +48,9 @@ for app in data["apps"]:
         f = out / f"{app_id}.png"
         f.write_bytes(contents)
         app["icon"] = f"assets/app-icons/{f.name}"
-        app["iconSource"] = "Original AOSP APK launcher resource"
+        app["iconSource"] = "Original APK launcher resource" if app_id in third_party else "Original AOSP APK launcher resource"
+        for key in ("iconPage", "iconSha256"):
+            app.pop(key, None)
         if bg:
             app["iconBackground"] = bg
             app["iconAdaptive"] = True
@@ -64,7 +72,7 @@ for app in data["apps"]:
         manifest.append(dict(id=app_id, source=app["iconSource"], path=app["icon"]))
     else:
         app["iconSource"] = "No verified icon available"
-(dist / "data.json").write_text(json.dumps(data, indent=2) + "\n")
-(dist / "data.js").write_text("window.AETHER_DATA = " + json.dumps(data, indent=2) + ";\n")
+(dist / "data.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+(dist / "data.js").write_text("window.AETHER_DATA = " + json.dumps(data, indent=2, ensure_ascii=False) + ";\n")
 (dist / "icon-provenance.json").write_text(json.dumps(manifest, indent=2) + "\n")
 print(f"{len(manifest)} authentic icon/mark records; {len(data['apps']) - len(manifest)} entries without verified icons")

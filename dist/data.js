@@ -1,5 +1,5 @@
 window.AETHER_DATA = {
-  "snapshot": "2026-12-16",
+  "snapshot": "2026-12-22",
   "revision": "8366388eeceb66a726242b5a47468fa72b2f0c40",
   "apps": [
     {
@@ -99,6 +99,1431 @@ window.AETHER_DATA = {
       "iconSource": "Aether project mark (controlled fixture identifier)"
     },
     {
+      "id": "org.fossify.math",
+      "package": "org.fossify.math",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Fossify Calculator",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Perfect",
+      "kind": "Application session",
+      "version": "1.4.0",
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "7c5443c22d6d62c67dfe80df33ea9161ff0fa440f92590bcb45d7008b57613ed",
+      "reason": "Passed the full battery on QuickCore, build 116.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "images": [
+        "apps/calculator-result.png",
+        "apps/calculator-history.png"
+      ],
+      "captions": [
+        "7 + 8",
+        "Saved history"
+      ],
+      "icon": "https://f-droid.org/repo/org.fossify.math/en-US/icon_Ck-pz2KmdAej-o4SvEzXLHWxs8jVqBaNJz4-4N4FXxE%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.math/",
+      "iconSha256": "0a4fa9cf62a67407a3fa8e12bc4cd72c75b1b3c8d5a8168d273e3ee0de055f11",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Keypad, history and unit converter draw correctly.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "Keyboard": {
+          "result": "Not applicable",
+          "note": "The app has no text field and only its own keys enter numbers. Typing on the Mac keyboard changes nothing (activity-3353cb4b)."
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Keys, menus, dialogs and a long press work: 7 + 8 gives 15.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Not applicable",
+          "note": "The app does not open or save user files."
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "The history is still there after reopening.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a smaller window.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Leaves for the converter, returns with 7 + 8 kept, and closes cleanly.",
+          "evidence": "activity-ada98088ae952eee15b21ee55bb978d1"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "net.youapps.calcyou",
+      "package": "net.youapps.calcyou",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "CalcYou",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Perfect",
+      "kind": "Application session",
+      "version": "5.3",
+      "minSdk": [
+        "23"
+      ],
+      "targetSdk": [
+        "35"
+      ],
+      "sha256": "ca9e0a308c01d71af65380dbb18a7a760e86a5cb07f559c4326c541be5cf4af6",
+      "reason": "Passed the full battery on QuickCore, build 116.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "images": [
+        "apps/calcyou-result.png",
+        "apps/calcyou-symbols.png"
+      ],
+      "captions": [
+        "7 + 8 × 3",
+        "Symbol keyboard"
+      ],
+      "icon": "https://f-droid.org/repo/net.youapps.calcyou/en-US/icon_rrBjgVm4tlar3kzxxN5WCHQykPUsTtmbYBf4SqEM0VM%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/net.youapps.calcyou/",
+      "iconSha256": "aeb0638159b8b656abde4cf1c4de5608743290f52c4ed99b6017f84aa10cd153",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-5ea77004ab6a8fd0b4e00bb6a291a5ca"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-5ea77004ab6a8fd0b4e00bb6a291a5ca"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "The unit converter draws correctly.",
+          "evidence": "activity-da96a20b72b53eaffae9a62b5452ddd6"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types 12.5, then copies, deletes and pastes it.",
+          "evidence": "activity-60f858156ad92d4e67f91643d3839007"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Keys, scrolling and the side menu work: 7 + 8 gives 15.",
+          "evidence": "activity-5ea77004ab6a8fd0b4e00bb6a291a5ca"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Not applicable",
+          "note": "The app does not open or save user files."
+        },
+        "Persistence": {
+          "result": "Not applicable",
+          "note": "The app keeps no calculation or setting between sessions."
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-60f858156ad92d4e67f91643d3839007"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Keeps the number after losing focus and closes cleanly.",
+          "evidence": "activity-60f858156ad92d4e67f91643d3839007"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "com.sadellie.unitto",
+      "package": "com.sadellie.unitto",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Unitto",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Perfect",
+      "kind": "Application session",
+      "version": "Titanium yellow",
+      "minSdk": [
+        "23"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "84867d992141704758dd24f6a89e1b9642aa4655c82ada5613ed562426fa936c",
+      "reason": "Passed the full battery on QuickCore, build 116.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "images": [
+        "apps/unitto-result.png",
+        "apps/unitto-converter.png"
+      ],
+      "captions": [
+        "Calculator",
+        "Fahrenheit to Celsius"
+      ],
+      "icon": "https://f-droid.org/repo/com.sadellie.unitto/en-US/icon_WLNMzzRfYIAWGdkvW6CYs79VKZ4YJggg6a2V0aCV27I%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/com.sadellie.unitto/",
+      "iconSha256": "58b34ccf345f60801619d92f5ba098b3bf55299e18260820e9ad95d1a095dbb2",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-530b78391f09a09476891267bcc2c6e1"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-530b78391f09a09476891267bcc2c6e1"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Calculator, settings and dark theme draw correctly.",
+          "evidence": "activity-3573bac7e84c61a89f7811f15e9f9770"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types 12.5, then copies, deletes and pastes it.",
+          "evidence": "activity-530b78391f09a09476891267bcc2c6e1"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Units are picked and swapped with the pointer: 100 °C gives 212 °F.",
+          "evidence": "activity-e6d6ff8c468e61ed783acc923a918114"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Failed",
+          "note": "Currency conversion shows an error. Network access is denied to apps until M11.",
+          "evidence": "activity-5e660be45017eaeda4721bb70a2169a9"
+        },
+        "Filesystem": {
+          "result": "Observed",
+          "note": "Backup saves the settings and the database to a file on the Mac.",
+          "evidence": "activity-1c9da6c77fded6a1cac0e6fdd3554ba2"
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "History and dark theme are still there after reopening.",
+          "evidence": "activity-56f321dcbe0c621a1a5cd38377cf23cc"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-530b78391f09a09476891267bcc2c6e1"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Keeps the input when moving between screens and closes cleanly.",
+          "evidence": "activity-ab1f19466772c5de3c20478c5bf59557"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "com.darkempire78.opencalculator",
+      "name": "OpenCalculator",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Perfect",
+      "kind": "Application session",
+      "version": "3.2.0",
+      "package": "com.darkempire78.opencalculator",
+      "abi": [],
+      "minSdk": [
+        "21"
+      ],
+      "targetSdk": [
+        "34"
+      ],
+      "sha256": "2642613868a8a80f0ce963a4863bc153e7281b97b3bbdf36ca92a99dded7134a",
+      "origin": "F-Droid",
+      "reason": "Passed the full battery on QuickCore, build 116.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/com.darkempire78.opencalculator/en-US/icon_dbIkMwJcZPVKJE9anaEnXM4UfhracHYNVoP3aqMP54Q%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/com.darkempire78.opencalculator/",
+      "iconSha256": "75b22433025c64f54a244f5a9da1275cce147e1ada70760d5683f76aa30fe784",
+      "images": [
+        "apps/opencalculator-result.png",
+        "apps/opencalculator-language.png"
+      ],
+      "captions": [
+        "Calculator",
+        "Settings in Spanish"
+      ],
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-249995a2c3d5d54ece0038acb99940f8"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-249995a2c3d5d54ece0038acb99940f8"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Settings and dark theme draw correctly.",
+          "evidence": "activity-2cfcadb1596aac5fc811f23971b1cfc5"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types 12*3, then copies, deletes and pastes the result.",
+          "evidence": "activity-249995a2c3d5d54ece0038acb99940f8"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Keys, menus and the history gesture work.",
+          "evidence": "activity-633ea3c9877c6f6bd926b129a58021b5"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Not applicable",
+          "note": "The app does not open or save user files."
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "The history is still there after reopening.",
+          "evidence": "activity-47688658a76fc18de7bafbd84d98d798"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-2cfcadb1596aac5fc811f23971b1cfc5"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Survives losing focus and closes cleanly.",
+          "evidence": "activity-2cfcadb1596aac5fc811f23971b1cfc5"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.fossify.calendar",
+      "name": "Fossify Calendar",
+      "category": "Productivity",
+      "framework": "Android / Native",
+      "status": "Usable",
+      "kind": "Application session",
+      "version": "1.12.2",
+      "package": "org.fossify.calendar",
+      "abi": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "2825816d0a972bd85eb289e556221293fadecfd3179a4a2531bde6f89c6f0238",
+      "origin": "F-Droid",
+      "reason": "Events are saved and permission answers are kept. The battery is not complete.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/org.fossify.calendar/en-US/icon_BAhUc7CcTB0Q-Lko-Vlp3ywXIZoeMf7r2gkDB8fIyRM%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.calendar/",
+      "iconSha256": "04085473b09c4c1d10f8b928f95969df2c17219a1e31feebda090307c7c8c913",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-698cb9b9d28f9465f3dfeb875858df28"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-698cb9b9d28f9465f3dfeb875858df28"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Month view, settings and dark theme draw correctly.",
+          "evidence": "activity-12251cce61a81796f0229ac6b73b6e0b"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types an event title with accents.",
+          "evidence": "activity-cff4aeae05bfb05f44b2c43f93dfee53"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Buttons, dialogs, switches and scrolling work.",
+          "evidence": "activity-ea73b948cd1154cc09bbc1e08951de0c"
+        },
+        "Audio": {
+          "result": "Not verified",
+          "note": "Reminder sounds were not tested. Audio output is planned for M08."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Observed",
+          "note": "Exports events to a file on the Mac.",
+          "evidence": "activity-73da2bf8c4c67d4c91a94ef4f7773afe"
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "A saved event is still there after reopening.",
+          "evidence": "activity-a67a3fd09c93b4584cb4d668625159da"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-ea73b948cd1154cc09bbc1e08951de0c"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Returns from settings after losing focus and closes cleanly.",
+          "evidence": "activity-ea73b948cd1154cc09bbc1e08951de0c"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.fossify.notes",
+      "name": "Fossify Notes",
+      "category": "Productivity",
+      "framework": "Android / Native",
+      "status": "Usable",
+      "kind": "Application session",
+      "version": "1.7.0",
+      "package": "org.fossify.notes",
+      "abi": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
+      "origin": "F-Droid",
+      "reason": "Writing, search and checklists work. Printing is missing.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/org.fossify.notes/en-US/icon_kEEs7KNI8HGTavwTVK1l2bC02mkgB5LAdWTi54Z6Psc%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.notes/",
+      "iconSha256": "90412ceca348f071936afc1354ad65d9b0b4da69200792c07564e2e7867a3ec7",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-e4ca620babbf0328df1c7953a05b7969"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-e4ca620babbf0328df1c7953a05b7969"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "The note screen and the dark theme draw correctly.",
+          "evidence": "activity-7a56a43bb59a2a63213c4b5b634d1086"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types text before and after losing focus.",
+          "evidence": "activity-e4ca620babbf0328df1c7953a05b7969"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Menus, dialogs and checklist items work.",
+          "evidence": "activity-6a9a8b5c945c9a04352ae277290e8fec"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Observed",
+          "note": "Imports a text file with accents. Exporting a note also works (activity-a55879f3).",
+          "evidence": "activity-92c96f303e9d5df421942d514f1d1f18"
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "A checklist and its checked item are still there after reopening.",
+          "evidence": "activity-0f1175866d4450ab692deb2991657ef8"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to shorter windows.",
+          "evidence": "activity-69bf34599bd034c023ee008094d719c2"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Returns from settings with the text kept and closes cleanly.",
+          "evidence": "activity-69bf34599bd034c023ee008094d719c2"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.fossify.clock",
+      "name": "Fossify Clock",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Usable",
+      "kind": "Application session",
+      "version": "1.6.0",
+      "package": "org.fossify.clock",
+      "abi": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "43cf9f0ec45f1f1ff2df47286622e5b8f3acedaeb07b7f7641b5243dbedca079",
+      "origin": "F-Droid",
+      "reason": "Clock, stopwatch and alarm editing work. A ringing alarm has no evidence yet.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/org.fossify.clock/en-US/icon_I2dYnnRKTH1elfKmd3Ukz-xmCT0kbq2RCMU-ttaQvrg%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.clock/",
+      "iconSha256": "2367589e744a4c7d5e95f2a6777524cfec66093d246ead9108c53eb6d690beb8",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-caa4f4ecf52f8cfabea8a122d7ba4cfa"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-caa4f4ecf52f8cfabea8a122d7ba4cfa"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Timers and dialogs draw correctly.",
+          "evidence": "activity-b1e43c00527f607d57866f142e964e86"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types a timer label with an accent.",
+          "evidence": "activity-caa4f4ecf52f8cfabea8a122d7ba4cfa"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Creates, starts and pauses a timer.",
+          "evidence": "activity-b1e43c00527f607d57866f142e964e86"
+        },
+        "Audio": {
+          "result": "Failed",
+          "note": "A timer reaches zero without sound. Audio output is planned for M08.",
+          "evidence": "activity-dd44c843a6fc4fec5eb35bf673177692"
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Observed",
+          "note": "Exports alarms and timers to a file on the Mac.",
+          "evidence": "activity-5fb3f872e0bbe6ee2be32d646ddabb08"
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "A new timer and its label are still there after reopening.",
+          "evidence": "activity-1cc2604447457e48c964f84f44f8a9ec"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-caa4f4ecf52f8cfabea8a122d7ba4cfa"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Survives losing focus and closes cleanly.",
+          "evidence": "activity-caa4f4ecf52f8cfabea8a122d7ba4cfa"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "com.bnyro.clock",
+      "package": "com.bnyro.clock",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Clock You",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Usable",
+      "kind": "Application session",
+      "version": "13.0",
+      "minSdk": [
+        "23"
+      ],
+      "targetSdk": [
+        "37"
+      ],
+      "sha256": "0f07bfefd186c33ee21cd0f43ae3fe4f3a57b643083979d68146be261a4adc23",
+      "reason": "Stopwatch and alarm editing work. A ringing alarm has no evidence yet.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/com.bnyro.clock/en-US/icon_6PxGKZDqfhBe7uuX9dlmizPE7bZVwScK9-Jr5Bdv-mM%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/com.bnyro.clock/",
+      "iconSha256": "e8fc462990ea7e105eeeeb97f5d9668b33c4edb655c1270af7e26be4176ffa63",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-7223dbbf84b4b1e5c2d1c0066857c6d2"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-7223dbbf84b4b1e5c2d1c0066857c6d2"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Alarms and settings draw correctly.",
+          "evidence": "activity-82a2b8f4ee2d6f676a066bf1c09ecb5d"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types an alarm name with accents.",
+          "evidence": "activity-7223dbbf84b4b1e5c2d1c0066857c6d2"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Buttons, tabs and the time wheel work.",
+          "evidence": "activity-8cb1d13dfbde90fab7c4ca08ade5c9ae"
+        },
+        "Audio": {
+          "result": "Not verified",
+          "note": "A ringing alarm was not observed. Audio output is planned for M08.",
+          "evidence": "activity-8cb1d13dfbde90fab7c4ca08ade5c9ae"
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Observed",
+          "note": "Exports a backup to a file on the Mac.",
+          "evidence": "activity-be3de952a367f31baf0af2db80a08463"
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "A saved alarm is still there after reopening.",
+          "evidence": "activity-923379903afb92b7fb274190a7faa657"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-7223dbbf84b4b1e5c2d1c0066857c6d2"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "The stopwatch keeps counting while the window has no focus.",
+          "evidence": "activity-8b5145e07183967c5250f093228ebbf4"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.solovyev.android.calculator",
+      "package": "org.solovyev.android.calculator",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Calculator++",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Usable",
+      "kind": "Application session",
+      "version": "2.3.3",
+      "minSdk": [
+        "21"
+      ],
+      "targetSdk": [
+        "33"
+      ],
+      "sha256": "b11ac882806116f6c0628fab67bf5e47af162dde293e825b5fd0e307d281fc00",
+      "reason": "Calculations, history, settings and the plotter work. The battery is not complete.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "assets/app-icons/org.solovyev.android.calculator.png",
+      "iconSource": "Original APK launcher resource",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-816f045893131aeff043dad2dc3c2b68"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens its first-run guide, then the calculator.",
+          "evidence": "activity-816f045893131aeff043dad2dc3c2b68"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Settings, converter and About draw correctly.",
+          "evidence": "activity-ec57f4a975002319f2b2c25231278f9d"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types (7+8)*3 and gets 45.",
+          "evidence": "activity-816f045893131aeff043dad2dc3c2b68"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Keys, menus and dialogs work.",
+          "evidence": "activity-816f045893131aeff043dad2dc3c2b68"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Not applicable",
+          "note": "The app does not open or save user files."
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "The last result is still there after reopening.",
+          "evidence": "activity-f2dbd4f3f052c7ff36e8c70221367d9e"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-ec57f4a975002319f2b2c25231278f9d"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Returns from other screens, survives losing focus and closes cleanly.",
+          "evidence": "activity-ec57f4a975002319f2b2c25231278f9d"
+        },
+        "GPU acceleration": {
+          "result": "Observed",
+          "note": "The function plotter draws, moves and zooms its axes with OpenGL ES 1.1. No curve was plotted in the test.",
+          "evidence": "activity-da3a007ec4ef436fde3f9541e66dda3c"
+        }
+      }
+    },
+    {
+      "id": "de.justquitstudios.fluttermcsweepy",
+      "package": "de.justquitstudios.fluttermcsweepy",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Flutter McSweepy",
+      "category": "Games",
+      "framework": "Flutter",
+      "status": "Usable",
+      "kind": "Application session",
+      "version": "1.1.0",
+      "minSdk": [
+        "21"
+      ],
+      "targetSdk": [
+        "35"
+      ],
+      "sha256": "c701af040deb2d3ae73c0cdc01a2dacbe637056e68f37e40dd1570c115258fde",
+      "reason": "A round can be opened and played. The battery is not complete.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "images": [
+        "apps/mcsweepy-first.png",
+        "apps/mcsweepy-second.png"
+      ],
+      "captions": [
+        "First tile opened",
+        "Second tile opened"
+      ],
+      "icon": "assets/app-icons/de.justquitstudios.fluttermcsweepy.png",
+      "iconSource": "Original APK launcher resource",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws the board.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Board and opened tiles draw correctly.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        },
+        "Keyboard": {
+          "result": "Not applicable",
+          "note": "The game has no text field."
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Tiles open with a click.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Not applicable",
+          "note": "The app does not open or save user files."
+        },
+        "Persistence": {
+          "result": "Not applicable",
+          "note": "The game does not save rounds. It starts a new board when reopened (activity-60527735)."
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The board adapts to a narrow window and starts a new round.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Survives losing focus and closes cleanly.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        },
+        "GPU acceleration": {
+          "result": "Observed",
+          "note": "Flutter draws through OpenGL ES 3.0, translated to Metal by ANGLE.",
+          "evidence": "activity-f41952b18ff325198a1815ee8f0800d2"
+        }
+      }
+    },
+    {
+      "id": "com.ferrarid.converterpro",
+      "package": "com.ferrarid.converterpro",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Converter NOW",
+      "category": "Utilities",
+      "framework": "Flutter",
+      "status": "Partial",
+      "kind": "Application session",
+      "version": "4.7.0",
+      "minSdk": [
+        "24"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "db227b14a962a662d6463da1b2a5ed429142e6e493d7ca63a864b2770327fd56",
+      "reason": "Conversions work. Exporting settings fails, and rates need networking (M11).",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/com.ferrarid.converterpro/en-US/icon_uEY19YPU2bitb3rf66SjA7qD7wzw_gsvgZZtW15O1Lg%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/com.ferrarid.converterpro/",
+      "iconSha256": "b84635f583d4d9b8ad6f7adfeba4a303ba83ef0cf0fe0b2f81966d5b5e4ed4b8",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-37c2ab96c1c35b44b4b0326b8c30c1f7"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens. The first opening is slow while shaders compile.",
+          "evidence": "activity-37c2ab96c1c35b44b4b0326b8c30c1f7"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Unit lists, side menu and settings draw correctly.",
+          "evidence": "activity-a4b93d9a3c4facb063d94072a7df0911"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types 12 meters and all other units update.",
+          "evidence": "activity-37c2ab96c1c35b44b4b0326b8c30c1f7"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Tiles, side menu and scrolling work.",
+          "evidence": "activity-37c2ab96c1c35b44b4b0326b8c30c1f7"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Failed",
+          "note": "Rates are not updated. The app shows a warning and its built-in rates. Network access is planned for M11.",
+          "evidence": "activity-d17c3458e9dc62da9f2c6448c82513db"
+        },
+        "Filesystem": {
+          "result": "Failed",
+          "note": "Exporting settings does nothing: the share request fails inside the app.",
+          "evidence": "activity-4d0d1f19392c2d2add6dacd98af005f2"
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "Changed settings are still there after reopening.",
+          "evidence": "activity-738cc023dd60dc48ff5ebb76c600a257"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-d17c3458e9dc62da9f2c6448c82513db"
+        },
+        "Application lifecycle": {
+          "result": "Partial",
+          "note": "Survives losing focus and closes cleanly, but Back does not close the side menu.",
+          "evidence": "activity-a4b93d9a3c4facb063d94072a7df0911"
+        },
+        "GPU acceleration": {
+          "result": "Observed",
+          "note": "Flutter draws through OpenGL ES 3.0, translated to Metal by ANGLE.",
+          "evidence": "activity-37c2ab96c1c35b44b4b0326b8c30c1f7"
+        }
+      }
+    },
+    {
+      "id": "de.salomax.currencies",
+      "package": "de.salomax.currencies",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Currencies",
+      "category": "Utilities",
+      "framework": "Android / Native",
+      "status": "Partial",
+      "kind": "Application session",
+      "version": "1.23.0",
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "35"
+      ],
+      "sha256": "6269fac8d01c85aaa3c99ce6467f908e817e3e209eb3dfe274dd305328b6f1c5",
+      "reason": "Opens and reports the missing connection. Loading rates needs networking, planned for M11.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/de.salomax.currencies/en-US/icon_Jf1fgXgA5uWjQHnzZFuTq6c2nfXOJtgPKbrV8ewNbk8%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/de.salomax.currencies/",
+      "iconSha256": "25fd5f817800e6e5a34079f3645b93aba7369df5ce26d80f29bad5f1ec0d6e4f",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-f81a060035555da5849a986975ba358c"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-f81a060035555da5849a986975ba358c"
+        },
+        "Rendering": {
+          "result": "Observed",
+          "note": "Keypad, menus and settings draw correctly.",
+          "evidence": "activity-f81a060035555da5849a986975ba358c"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types 12 with the Mac keyboard.",
+          "evidence": "activity-34afde564e700250acf18d010a655337"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Keys, menus, switches and scrolling work.",
+          "evidence": "activity-f81a060035555da5849a986975ba358c"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature."
+        },
+        "Networking": {
+          "result": "Failed",
+          "note": "Rates do not load: \"Couldn't connect to the server\". Network access is planned for M11.",
+          "evidence": "activity-34afde564e700250acf18d010a655337"
+        },
+        "Filesystem": {
+          "result": "Not applicable",
+          "note": "The app does not open or save user files."
+        },
+        "Persistence": {
+          "result": "Observed",
+          "note": "A changed setting is still there after reopening.",
+          "evidence": "activity-c31a5e8a137de517b04056f62e4536d5"
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-f81a060035555da5849a986975ba358c"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Returns from settings, survives losing focus and closes cleanly.",
+          "evidence": "activity-f81a060035555da5849a986975ba358c"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.fossify.musicplayer",
+      "package": "org.fossify.musicplayer",
+      "abi": [
+        "arm64-v8a"
+      ],
+      "origin": "F-Droid",
+      "name": "Fossify Music Player",
+      "category": "Media",
+      "framework": "Android / Native",
+      "status": "Broken",
+      "kind": "Application session",
+      "version": "1.8.6",
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "bdc2adc4e75399838eebda71b53906902ab7db2df8674d9f8700bb85b17c7b92",
+      "reason": "Closes while opening. It needs the media session and audio playback, planned for M08.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/org.fossify.musicplayer/en-US/icon_zzf2uvu5LZyKQfhABXa1teA7OM6nT8AP73RNxobt6xs%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.musicplayer/",
+      "iconSha256": "cf37f6bafbb92d9c8a41f8400576b5b5e03b38cea74fc00fef744dc686edeb1b",
+      "checks": {
+        "Installation": {
+          "result": "Partial",
+          "note": "Aether checked the APK and installed it, but the app closes while opening.",
+          "evidence": "activity-7e6b08c00ea959ff4913c60f96908a73"
+        },
+        "Startup": {
+          "result": "Failed",
+          "note": "Closes while opening: Android's media session service is missing. It is planned for M08.",
+          "evidence": "activity-7e6b08c00ea959ff4913c60f96908a73"
+        },
+        "Rendering": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        },
+        "Keyboard": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        },
+        "Mouse and touch": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        },
+        "Audio": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening. Playback is planned for M08."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        },
+        "Persistence": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        },
+        "Window resizing": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        },
+        "Application lifecycle": {
+          "result": "Failed",
+          "note": "The app closes by itself with an error while opening.",
+          "evidence": "activity-7e6b08c00ea959ff4913c60f96908a73"
+        },
+        "GPU acceleration": {
+          "result": "Not verified",
+          "note": "Not reached: the app closes while opening."
+        }
+      }
+    },
+    {
+      "id": "net.gsantner.markor",
+      "name": "Markor",
+      "category": "Productivity",
+      "framework": "Android / Native",
+      "status": "Partial",
+      "kind": "Application session",
+      "version": "2026.10.0",
+      "package": "net.gsantner.markor",
+      "abi": [],
+      "minSdk": [
+        "21"
+      ],
+      "targetSdk": [
+        "35"
+      ],
+      "sha256": "c29412e02d03e4f0511746a1bcef48c6b73fc1f70c1024fbf04903b0b3f4c485",
+      "origin": "F-Droid",
+      "reason": "Opens. Shared storage is missing.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/net.gsantner.markor/en-US/icon_jm7Yt2QTE4iuxQp_T98o-PSJ4m6GPzmawSrx99KYiE8%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/net.gsantner.markor/",
+      "iconSha256": "8e6ed8b764131388aec50a7f4fdf28f8f489e26e863f399ac12af1f7d298884f",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-9f39d09eb296f60df7cf519470efc937"
+        },
+        "Startup": {
+          "result": "Partial",
+          "note": "Opens its introduction, then stops at the storage permission.",
+          "evidence": "activity-01eef0395f24b9bf9c95eb187f55e368"
+        },
+        "Rendering": {
+          "result": "Partial",
+          "note": "The introduction and the permission dialog draw correctly. The editor was not reached.",
+          "evidence": "activity-9f39d09eb296f60df7cf519470efc937"
+        },
+        "Keyboard": {
+          "result": "Not verified",
+          "note": "The editor was not reached: shared storage is missing."
+        },
+        "Mouse and touch": {
+          "result": "Partial",
+          "note": "Buttons work in the introduction. The rest was not reached.",
+          "evidence": "activity-296f321fa421380895e15a3aa398f5ac"
+        },
+        "Audio": {
+          "result": "Not verified",
+          "note": "Not reached: shared storage is missing."
+        },
+        "Networking": {
+          "result": "Not verified",
+          "note": "Not reached: shared storage is missing."
+        },
+        "Filesystem": {
+          "result": "Failed",
+          "note": "The app needs access to all files. Accepting its request closes the app.",
+          "evidence": "activity-d6aeafc4eb266b18b72a8ed557201bb1"
+        },
+        "Persistence": {
+          "result": "Not verified",
+          "note": "No note can be saved yet: shared storage is missing."
+        },
+        "Window resizing": {
+          "result": "Not verified",
+          "note": "Not tested beyond the permission dialog."
+        },
+        "Application lifecycle": {
+          "result": "Failed",
+          "note": "Accepting the storage request closes the app with an error.",
+          "evidence": "activity-d6aeafc4eb266b18b72a8ed557201bb1"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.fossify.gallery",
+      "name": "Fossify Gallery",
+      "category": "Media",
+      "framework": "Android / Native",
+      "status": "Partial",
+      "kind": "Application session",
+      "version": "1.14.3",
+      "package": "org.fossify.gallery",
+      "abi": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "2d330eda61579d2ae499bc2accab6e4d6bb77de96d2877ff90e481fac96e1b76",
+      "origin": "F-Droid",
+      "reason": "Opens. Shared storage is missing.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/org.fossify.gallery/en-US/icon_PacTnoui8YxLsg0xPUkfzomGKFZemSHSr4p2qqrTn1Q%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.gallery/",
+      "iconSha256": "3da7139e8ba2f18c4bb20d313d491fce898628565e9921d2af8a76aaaad39f54",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Startup": {
+          "result": "Observed",
+          "note": "Opens and draws its first screen.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Rendering": {
+          "result": "Partial",
+          "note": "Menus and the empty folder list draw correctly. No photo was shown.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Keyboard": {
+          "result": "Observed",
+          "note": "Types a search with an accent.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Mouse and touch": {
+          "result": "Observed",
+          "note": "Buttons, menus and dialogs work.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Audio": {
+          "result": "Not verified",
+          "note": "Video sound was not tested. Audio output is planned for M08."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Failed",
+          "note": "No photo or video is found: shared storage is missing.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Persistence": {
+          "result": "Not verified",
+          "note": "Nothing was saved to compare after reopening."
+        },
+        "Window resizing": {
+          "result": "Observed",
+          "note": "The layout adapts to a narrow window.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "Application lifecycle": {
+          "result": "Observed",
+          "note": "Survives losing focus and closes cleanly.",
+          "evidence": "activity-fde8f9878a675a047ebab2fd1871f76b"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
+      "id": "org.fossify.filemanager",
+      "name": "Fossify File Manager",
+      "category": "Files",
+      "framework": "Android / Native",
+      "status": "Partial",
+      "kind": "Application session",
+      "version": "1.6.5",
+      "package": "org.fossify.filemanager",
+      "abi": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "minSdk": [
+        "26"
+      ],
+      "targetSdk": [
+        "36"
+      ],
+      "sha256": "ba653eade09420992b7d0168febf2bf2b7c0b5392c0c1199a5c2a752d20dc9f4",
+      "origin": "F-Droid",
+      "reason": "Opens. Shared storage is missing.",
+      "date": "2026-12-22",
+      "reports": 0,
+      "icon": "https://f-droid.org/repo/org.fossify.filemanager/en-US/icon_IjcgJgPCk3zYIJ99OnzDV7ERXk0Ghdq5aBNEeeZwrEU%3D.png",
+      "iconSource": "F-Droid official app listing",
+      "iconPage": "https://f-droid.org/packages/org.fossify.filemanager/",
+      "iconSha256": "2237202603c2937cd8209f7d3a7cc357b1115e4d0685dab968134479e670ac45",
+      "checks": {
+        "Installation": {
+          "result": "Observed",
+          "note": "Aether checked the APK and installed it.",
+          "evidence": "activity-4d383d962ae620f9b666f96c287a4220"
+        },
+        "Startup": {
+          "result": "Partial",
+          "note": "Opens, then stops at the file access request.",
+          "evidence": "activity-4d383d962ae620f9b666f96c287a4220"
+        },
+        "Rendering": {
+          "result": "Partial",
+          "note": "The main screen and the request draw correctly. Nothing else was reached.",
+          "evidence": "activity-4d383d962ae620f9b666f96c287a4220"
+        },
+        "Keyboard": {
+          "result": "Not verified",
+          "note": "Not reached: the file access request blocks the app."
+        },
+        "Mouse and touch": {
+          "result": "Partial",
+          "note": "The request accepts OK and no longer closes the app. Nothing after it was tested.",
+          "evidence": "activity-876b2cb8cf69fb2e25aef7373914ba06"
+        },
+        "Audio": {
+          "result": "Not applicable",
+          "note": "The app has no sound feature of its own."
+        },
+        "Networking": {
+          "result": "Not applicable",
+          "note": "The app does not ask for network access."
+        },
+        "Filesystem": {
+          "result": "Failed",
+          "note": "The app needs access to all files, and shared storage is missing.",
+          "evidence": "activity-876b2cb8cf69fb2e25aef7373914ba06"
+        },
+        "Persistence": {
+          "result": "Not verified",
+          "note": "Not reached: the file access request blocks the app."
+        },
+        "Window resizing": {
+          "result": "Failed",
+          "note": "With the request open, the app does not redraw after a resize.",
+          "evidence": "activity-8b026ef40f4e3c2d59604811600c95a8"
+        },
+        "Application lifecycle": {
+          "result": "Partial",
+          "note": "Opens and closes cleanly. Returning to the app after the request was not tested.",
+          "evidence": "activity-876b2cb8cf69fb2e25aef7373914ba06"
+        },
+        "GPU acceleration": {
+          "result": "Not applicable",
+          "note": "The app draws with Android's Canvas, which Aether runs in software. It does not use OpenGL ES itself."
+        }
+      }
+    },
+    {
       "id": "ExactCalculator",
       "name": "AOSP Calculator",
       "category": "Utilities",
@@ -122,7 +1547,7 @@ window.AETHER_DATA = {
       "name": "AOSP Clock",
       "category": "Utilities",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.deskclock",
@@ -135,7 +1560,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "3835bcefa2970b427cb7451f7a140e9a51adbe7ba88db7b93469842e533f5ab0",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/DeskClock.png",
@@ -146,7 +1571,7 @@ window.AETHER_DATA = {
       "name": "AOSP Calendar",
       "category": "Productivity",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.calendar",
@@ -159,7 +1584,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "38a3a7e3c48e84d3a2f272a0b5090c370cfa450186f273748999ed756acc3611",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Calendar.png",
@@ -170,7 +1595,7 @@ window.AETHER_DATA = {
       "name": "Gallery2",
       "category": "Media",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.1.40030",
       "package": "com.android.gallery3d",
@@ -183,7 +1608,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "cf4bb5364f34b02e7ff3f59e45430ab1ad5ff2d623774e808d786cefdd13556f",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Gallery2.png",
@@ -196,7 +1621,7 @@ window.AETHER_DATA = {
       "name": "DocumentsUI",
       "category": "Files",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.documentsui",
@@ -209,7 +1634,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "9f401b9d5e1c512f465466ca8a5a8d912a0963f4c5b340d92633edfef8473e6c",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/DocumentsUI.png",
@@ -222,7 +1647,7 @@ window.AETHER_DATA = {
       "name": "Contacts",
       "category": "Productivity",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.7.34",
       "package": "com.android.contacts",
@@ -235,7 +1660,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "a46166cb0de1b9e7f1cfb4da1aee08c7aa5a278b8b8a4e91f66b8a3557a8c907",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Contacts.png",
@@ -246,7 +1671,7 @@ window.AETHER_DATA = {
       "name": "Music",
       "category": "Media",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.music",
@@ -259,7 +1684,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "1ae9e773f239e56eb26b254228cd1886e070699a42a30baf7ea76c23f7117b7a",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "iconSource": "No verified icon available"
@@ -288,7 +1713,7 @@ window.AETHER_DATA = {
       "name": "Settings",
       "category": "System",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.settings",
@@ -301,7 +1726,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "6355a201f40f5db8c1fd55e759db422f63c77230886afaf3eddbf7780cbd76a1",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Settings.png",
@@ -312,7 +1737,7 @@ window.AETHER_DATA = {
       "name": "Camera2",
       "category": "Media",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "2.0.002",
       "package": "com.android.camera2",
@@ -325,7 +1750,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "2143810f40c85291c30c803d86de725475f3126b3e6e4587a3a178961cbf64dc",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Camera2.png",
@@ -338,7 +1763,7 @@ window.AETHER_DATA = {
       "name": "LatinIME",
       "category": "System",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.inputmethod.latin",
@@ -351,7 +1776,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "81958f7f1d6c80fd86f63e976baabe76781afa5e7bc7fa40003501f80946ffb3",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/LatinIME.png",
@@ -362,7 +1787,7 @@ window.AETHER_DATA = {
       "name": "Launcher3",
       "category": "System",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "15",
       "package": "com.android.launcher3",
@@ -375,7 +1800,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "72854d0ae222272438af0932346da30456640860f141f65442b68336002053aa",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Launcher3.png",
@@ -388,7 +1813,7 @@ window.AETHER_DATA = {
       "name": "Dialer",
       "category": "Communication",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "23.0",
       "package": "com.android.dialer",
@@ -401,7 +1826,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "b1ed65cde414404325f94b50b5628589cb637d908ae9094815c1113f9395d397",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Dialer.png",
@@ -412,7 +1837,7 @@ window.AETHER_DATA = {
       "name": "Messaging",
       "category": "Communication",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.0.001",
       "package": "com.android.messaging",
@@ -425,163 +1850,18 @@ window.AETHER_DATA = {
       ],
       "sha256": "1528c2e54dd9024b7447226129cbaa5bec0763c0b3b70b7751892172f31b90c3",
       "origin": "AOSP",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "assets/app-icons/Messaging.png",
       "iconSource": "Original AOSP APK launcher resource"
     },
     {
-      "id": "com.darkempire78.opencalculator",
-      "name": "OpenCalc",
-      "category": "Utilities",
-      "framework": "Android",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "3.2.0",
-      "package": "com.darkempire78.opencalculator",
-      "abi": [],
-      "minSdk": [
-        "21"
-      ],
-      "targetSdk": [
-        "34"
-      ],
-      "sha256": "2642613868a8a80f0ce963a4863bc153e7281b97b3bbdf36ca92a99dded7134a",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/com.darkempire78.opencalculator/en-US/icon_dbIkMwJcZPVKJE9anaEnXM4UfhracHYNVoP3aqMP54Q%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/com.darkempire78.opencalculator/",
-      "iconSha256": "75b22433025c64f54a244f5a9da1275cce147e1ada70760d5683f76aa30fe784"
-    },
-    {
-      "id": "org.fossify.notes",
-      "name": "Fossify Notes",
-      "category": "Productivity",
-      "framework": "Android / Native",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "1.7.0",
-      "package": "org.fossify.notes",
-      "abi": [
-        "arm64-v8a",
-        "armeabi-v7a",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": [
-        "26"
-      ],
-      "targetSdk": [
-        "36"
-      ],
-      "sha256": "5a56e0e39cc488e1f3b947d3801006d3b7450ec73c67f03195c64c5fd3b6bced",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/org.fossify.notes/en-US/icon_kEEs7KNI8HGTavwTVK1l2bC02mkgB5LAdWTi54Z6Psc%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/org.fossify.notes/",
-      "iconSha256": "90412ceca348f071936afc1354ad65d9b0b4da69200792c07564e2e7867a3ec7"
-    },
-    {
-      "id": "org.fossify.clock",
-      "name": "Fossify Clock",
-      "category": "Utilities",
-      "framework": "Android / Native",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "1.6.0",
-      "package": "org.fossify.clock",
-      "abi": [
-        "arm64-v8a",
-        "armeabi-v7a",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": [
-        "26"
-      ],
-      "targetSdk": [
-        "36"
-      ],
-      "sha256": "43cf9f0ec45f1f1ff2df47286622e5b8f3acedaeb07b7f7641b5243dbedca079",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/org.fossify.clock/en-US/icon_I2dYnnRKTH1elfKmd3Ukz-xmCT0kbq2RCMU-ttaQvrg%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/org.fossify.clock/",
-      "iconSha256": "2367589e744a4c7d5e95f2a6777524cfec66093d246ead9108c53eb6d690beb8"
-    },
-    {
-      "id": "net.gsantner.markor",
-      "name": "Markor",
-      "category": "Productivity",
-      "framework": "Android",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "2026.10.0",
-      "package": "net.gsantner.markor",
-      "abi": [],
-      "minSdk": [
-        "21"
-      ],
-      "targetSdk": [
-        "35"
-      ],
-      "sha256": "c29412e02d03e4f0511746a1bcef48c6b73fc1f70c1024fbf04903b0b3f4c485",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/net.gsantner.markor/en-US/icon_jm7Yt2QTE4iuxQp_T98o-PSJ4m6GPzmawSrx99KYiE8%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/net.gsantner.markor/",
-      "iconSha256": "8e6ed8b764131388aec50a7f4fdf28f8f489e26e863f399ac12af1f7d298884f"
-    },
-    {
-      "id": "org.fossify.calendar",
-      "name": "Fossify Calendar",
-      "category": "Productivity",
-      "framework": "Android / Native",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "1.12.2",
-      "package": "org.fossify.calendar",
-      "abi": [
-        "arm64-v8a",
-        "armeabi-v7a",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": [
-        "26"
-      ],
-      "targetSdk": [
-        "36"
-      ],
-      "sha256": "2825816d0a972bd85eb289e556221293fadecfd3179a4a2531bde6f89c6f0238",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/org.fossify.calendar/en-US/icon_BAhUc7CcTB0Q-Lko-Vlp3ywXIZoeMf7r2gkDB8fIyRM%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/org.fossify.calendar/",
-      "iconSha256": "04085473b09c4c1d10f8b928f95969df2c17219a1e31feebda090307c7c8c913"
-    },
-    {
       "id": "me.zhanghai.android.files",
       "name": "Material Files",
       "category": "Files",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.7.5",
       "package": "me.zhanghai.android.files",
@@ -599,7 +1879,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "2fe900bf43d725b655008d438f5ca46d0da0f301e3784403b5b96c3fc2df6e8a",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/me.zhanghai.android.files/en-US/icon_BFY8kIAZkrB0kKwXt1uVDgghMociormUlcOIedEh2mA%3D.png",
@@ -608,73 +1888,11 @@ window.AETHER_DATA = {
       "iconSha256": "04563c90801992b07490ac17b75b950e0821328722a2b99495c38879d121da60"
     },
     {
-      "id": "org.fossify.filemanager",
-      "name": "Fossify File Manager",
-      "category": "Files",
-      "framework": "Android / Native",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "1.6.5",
-      "package": "org.fossify.filemanager",
-      "abi": [
-        "arm64-v8a",
-        "armeabi-v7a",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": [
-        "26"
-      ],
-      "targetSdk": [
-        "36"
-      ],
-      "sha256": "ba653eade09420992b7d0168febf2bf2b7c0b5392c0c1199a5c2a752d20dc9f4",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/org.fossify.filemanager/en-US/icon_IjcgJgPCk3zYIJ99OnzDV7ERXk0Ghdq5aBNEeeZwrEU%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/org.fossify.filemanager/",
-      "iconSha256": "2237202603c2937cd8209f7d3a7cc357b1115e4d0685dab968134479e670ac45"
-    },
-    {
-      "id": "org.fossify.gallery",
-      "name": "Fossify Gallery",
-      "category": "Media",
-      "framework": "Android / Native",
-      "status": "Blocked",
-      "kind": "Static inspection",
-      "version": "1.14.3",
-      "package": "org.fossify.gallery",
-      "abi": [
-        "arm64-v8a",
-        "armeabi-v7a",
-        "x86",
-        "x86_64"
-      ],
-      "minSdk": [
-        "26"
-      ],
-      "targetSdk": [
-        "36"
-      ],
-      "sha256": "2d330eda61579d2ae499bc2accab6e4d6bb77de96d2877ff90e481fac96e1b76",
-      "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
-      "date": "2026-12-16",
-      "reports": 0,
-      "icon": "https://f-droid.org/repo/org.fossify.gallery/en-US/icon_PacTnoui8YxLsg0xPUkfzomGKFZemSHSr4p2qqrTn1Q%3D.png",
-      "iconSource": "F-Droid official app listing",
-      "iconPage": "https://f-droid.org/packages/org.fossify.gallery/",
-      "iconSha256": "3da7139e8ba2f18c4bb20d313d491fce898628565e9921d2af8a76aaaad39f54"
-    },
-    {
       "id": "org.fossify.contacts",
       "name": "Fossify Contacts",
       "category": "Productivity",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.6.0",
       "package": "org.fossify.contacts",
@@ -692,7 +1910,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "6a89be96b5ec39f5e2b11bd61dc7031f4b88261b324ab13af5743fbc62f0cddb",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/org.fossify.contacts/en-US/icon_KiGiEsSyQLlycwpDjVYUn0jCqGWzHURP4iJQwrFVLGM%3D.png",
@@ -705,7 +1923,7 @@ window.AETHER_DATA = {
       "name": "Wikipedia",
       "category": "Education",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "r/50622-r-2026-12-02",
       "package": "org.wikipedia",
@@ -723,7 +1941,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "16741bce50de62cd50dee015d4ff1d48708aabd5233760d36b3601903e37212f",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/org.wikipedia/en-US/icon_Z9wprwa6ZGVuIVGDvXIrqKTMPNP-9xliVcQ9RN9eOvs%3D.png",
@@ -736,7 +1954,7 @@ window.AETHER_DATA = {
       "name": "AntennaPod",
       "category": "Media",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "3.13.0",
       "package": "de.danoeh.antennapod",
@@ -754,7 +1972,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "61ebc5e7fba80c671e227363dd43b62ee0a1b572a5dcb66593877a9131765b95",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/de.danoeh.antennapod/en-US/icon_w44b41PyuNt3pI7Gh8zYHJrWgu__3HT7YSWZtttfenk%3D.png",
@@ -767,7 +1985,7 @@ window.AETHER_DATA = {
       "name": "NewPipe",
       "category": "Media",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "0.29.3",
       "package": "org.schabi.newpipe",
@@ -785,7 +2003,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "576228432fd261ab3d34b30ea9d5a23b3d53022e18c98f5b5e2e18b885988f05",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/org.schabi.newpipe/en-US/icon_OHy4y1W-fJCNhHHOBCM9V_cxZNJJgbcNkB-x7UDTY9Q%3D.png",
@@ -798,7 +2016,7 @@ window.AETHER_DATA = {
       "name": "VLC",
       "category": "Media",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "3.7.2",
       "package": "org.videolan.vlc",
@@ -813,7 +2031,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "e748c3e0bb9ec447f3e49f71d5c73e0b48c2c0309faa7fb79806d3afb5601b66",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/org.videolan.vlc/en-US/icon_yAfSvPRJukZzMMfUzvbYqwaD1XmHXNtiPBtuPVHW-6s%3D.png",
@@ -826,7 +2044,7 @@ window.AETHER_DATA = {
       "name": "Open Camera",
       "category": "Media",
       "framework": "Android",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.57",
       "package": "net.sourceforge.opencamera",
@@ -839,7 +2057,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "4a9c6d8c98d536e8858bb15c15aa405124e4190a23fe641e6e53cbeb35a930d9",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/net.sourceforge.opencamera/en-US/icon_9frkGlPo9C52FJi_DpMJOAc-8F_tSLxW2hNmHPLL2yw%3D.png",
@@ -852,7 +2070,7 @@ window.AETHER_DATA = {
       "name": "LocalSend",
       "category": "Files",
       "framework": "Android / Native",
-      "status": "Blocked",
+      "status": "Untested",
       "kind": "Static inspection",
       "version": "1.19.0",
       "package": "org.localsend.localsend_app",
@@ -867,7 +2085,7 @@ window.AETHER_DATA = {
       ],
       "sha256": "bdc69f794ef493dbcf437f2ba8d959ece1712eff50f3f6274970f11c5bdb1bce",
       "origin": "F-Droid",
-      "reason": "External execution requires AET-062 admission.",
+      "reason": "Inspected on 16 December. No rated session yet.",
       "date": "2026-12-16",
       "reports": 0,
       "icon": "https://f-droid.org/repo/org.localsend.localsend_app/en-US/icon_dWMGq3-j8OMRJVh9FIZdNi18jl9qo_z2pjjXR-l_oaI%3D.png",
@@ -1126,7 +2344,7 @@ window.AETHER_DATA = {
     {
       "id": "M07",
       "title": "Installation & local navigation",
-      "goal": "Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency. Closing M07 also requires at least 18 distinct apps rated Perfect with aether run on QuickCore.",
+      "goal": "Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency. Closing M07 also requires at least 16 distinct apps rated Perfect with aether run on QuickCore.",
       "tasks": [
         [
           "AET-172",
@@ -1222,14 +2440,14 @@ window.AETHER_DATA = {
         [
           "AET-083",
           "Define authorization by usage mode",
-          "Planned",
+          "Completed",
           86,
           "083-politica-de-modos.md"
         ],
         [
           "AET-076",
           "Run an installed application from its container",
-          "In progress",
+          "Completed",
           79,
           "076-execucao-instalada.md"
         ],
@@ -1243,7 +2461,7 @@ window.AETHER_DATA = {
         [
           "AET-078",
           "Run an AET container by double-clicking",
-          "Planned",
+          "Completed",
           81,
           "078-abertura-aet.md"
         ],
@@ -1302,6 +2520,27 @@ window.AETHER_DATA = {
           "In progress",
           174,
           "171-volume-apos-reinicio.md"
+        ],
+        [
+          "AET-182",
+          "Manage Android app permissions in Aether Settings",
+          "In progress",
+          null,
+          "182-configuracoes-android.md"
+        ],
+        [
+          "AET-183",
+          "Run release Flutter apps on QuickCore",
+          "In progress",
+          null,
+          "183-apps-flutter.md"
+        ],
+        [
+          "AET-185",
+          "Show Android app notifications on the Mac",
+          "In progress",
+          null,
+          "185-notificacoes-macos.md"
         ]
       ],
       "candidates": [

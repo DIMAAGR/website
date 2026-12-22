@@ -1,6 +1,6 @@
 # Aether portal
 
-A static, responsive engineering portal containing the December 21, 2026 roadmap and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
+A static, responsive engineering portal containing the December 22, 2026 roadmap and rated third-party apps and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
 
 ## Serve
 
@@ -11,7 +11,7 @@ python3 -m http.server 8080
 
 ## Evidence
 
-Data is drawn from the local Aether repository's AET-118 inventory and graphical evidence, milestone tracker, and historical performance reports. Fixture results and blocked external inspections show their historical M06 scope. The roadmap lists candidates separately from this evidence. The screenshot hero frames actual evidence images in illustrative window chrome, not an actual desktop capture. Original application icons are sourced from 11 locally inspected AOSP APKs and 15 package-specific entries in the signed F-Droid index. F-Droid images load from the official repository when online; unknown or failed icons are omitted. Five controlled Aether fixtures use the project mark. See `dist/icon-provenance.json` and `refresh_app_icons.py`. Documentation contains English summaries with links to source docs. There are no synthetic benchmark results.
+Data is drawn from the local Aether repository's AET-118 inventory and graphical evidence, milestone tracker, and historical performance reports. Fixture results show their historical M06 scope. Third-party ratings come from AET-154. Only Perfect is final. The roadmap lists candidates separately from this evidence. The screenshot hero frames actual evidence images in illustrative window chrome, not an actual desktop capture. Original application icons are sourced from 11 locally inspected AOSP APKs and 15 package-specific entries in the signed F-Droid index. F-Droid images load from the official repository when online; unknown or failed icons are omitted. Five controlled Aether fixtures use the project mark. See `dist/icon-provenance.json` and `refresh_app_icons.py`. Documentation contains English summaries with links to source docs. There are no synthetic benchmark results.
 
 Community reports are prepared locally, can be imported/exported as JSON, and open a GitHub issue draft. GitHub review and submission remain manual, including uploading attachments. The static site does not store a community database, automatically ingest later repository changes, or provide unreleased binaries or video recordings.
 

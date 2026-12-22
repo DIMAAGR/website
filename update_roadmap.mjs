@@ -4,7 +4,7 @@ import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 
 const groups = [
-  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency. Closing M07 also requires at least 18 distinct apps rated Perfect with aether run on QuickCore.'],
+  ['Installation & local navigation', 'Install a package, open Calculator, follow nested screens and return with the calculation intact. Edit and reopen a note in Notes. Track startup and gesture latency. Closing M07 also requires at least 16 distinct apps rated Perfect with aether run on QuickCore.'],
   ['Audio & playback', 'Play, pause, seek and recover audio focus. Interrupt speech synthesis. Confirm that playback stops and resources are released.'],
   ['Files & documents', 'Open, edit and reopen documents. Inspect test intents and revoke URI access during a read.'],
   ['Editing & productivity', 'Preserve selections, edits and local state across restarts. Test keyboard and autofill providers with synthetic data.'],
@@ -35,10 +35,11 @@ export function roadmap(root){
     const section=tracker.split('## '+id+' · ')[1]?.split('\n## ')[0];
     assert.ok(section,id);
     const items=[...section.matchAll(/^\| \[(AET-\d+)\]\(tasks\/([^)]+)\) · .*? \| ([^|]+)/gm)].map(([,key,file,status])=>{
-      const issue=links[key], state=states.find(([start])=>status.startsWith(start))?.[1];
-      assert.ok(titles[key] && state && Number.isSafeInteger(issue) && issue>0,key);
-      assert.ok(!issues.has(issue),key);
-      issues.add(issue);
+      const issue=links[key]??null, state=states.find(([start])=>status.startsWith(start))?.[1];
+      // A task without a published issue links to its file.
+      assert.ok(titles[key] && state && (issue===null || Number.isSafeInteger(issue) && issue>0),key);
+      assert.ok(issue===null || !issues.has(issue),key);
+      if(issue!==null) issues.add(issue);
       return [key,titles[key],state,issue,file];
     });
     const totals=tracker.split('\n').find(l=>l.startsWith('| '+id+' · ')||l.startsWith('| **'+id+' · '))?.match(/(\d+) de (\d+) \|$/);
