@@ -1,6 +1,6 @@
 # Aether portal
 
-A static, responsive engineering portal containing the December 22, 2026 roadmap and rated third-party apps and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
+A static, responsive engineering portal containing the December 26, 2026 roadmap and rated third-party apps and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
 
 ## Serve
 
@@ -29,6 +29,6 @@ The same command reads the seven adjacent public-*.jsonl files. The Counter tabl
 
 ## Roadmap data
 
-From the portal directory run `node update_roadmap.mjs ..` after the tracker and the issue links have been synchronized. The updater reads the local Aether checkout's MARCOS.md, docs/roadmap/coortes-pos-m06.md, .github/roadmap/titles.tsv and target/roadmap/links.json. It uses the same English task titles as the issue tracker. Both data files must match. Refresh the asset query strings in dist/index.html when publishing changes.
+From the portal directory run `node update_roadmap.mjs ..` after the tracker and the issue links have been synchronized. The updater reads the local Aether checkout's MARCOS.md, docs/roadmap/coortes-pos-m06.md, .github/roadmap/titles.tsv and .github/roadmap/issue-links.json. It uses the same English task titles as the issue tracker. Both data files must match. Refresh the asset query strings in dist/index.html when publishing changes.
 
 Run `node check.mjs ../tasks/evidencias/118/m06-f5779874ca.json ../tasks/evidencias/118/inventory.json ../tasks/evidencias/043/host-gates.jsonl ..` to check historical evidence, the issue mapping and the candidate catalogue. The candidate links lead to F-Droid. They do not imply admission or verification.

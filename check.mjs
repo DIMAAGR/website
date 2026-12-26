@@ -51,7 +51,7 @@ const snapshot = {window:{}};
 vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
 const roadmap = vm.runInContext('development()',context);
-for(const label of ['M07','Installation &amp; local navigation','8 / 18','5/5','25/25 criteria','34/34','0/8','Google ecosystem','100']) assert.ok(roadmap.includes(label),label);
+for(const label of ['M07','Installation &amp; local navigation','8 / 18','5/5','25/25 criteria','34/34','0/8','Google ecosystem','148 distinct apps and 4 components']) assert.ok(roadmap.includes(label),label);
 assert.equal(vm.runInContext('roadmapRows().length',context),18);
 assert.ok(!roadmap.includes('milestone-Post-M06') && !('postM06' in data));
 assert.ok(roadmap.includes('id="milestone-M07.5" class="milestone current"'));
@@ -76,6 +76,13 @@ for(const [i,c] of data.cohorts.entries()){
   }
 }
 assert.equal(planned.size,100);
+assert.equal(data.googleTargets.length,60);
+assert.equal(new Set(data.googleTargets.map(a=>a.package)).size,60);
+assert.equal(data.googleTargets.filter(a=>a.type==='Component').length,4);
+assert.equal(new Set([...planned,...data.googleTargets.map(a=>a.package)]).size,152);
+for(const a of data.googleTargets)assert.ok(a.name && roadmap.includes(a.package),a.package);
+vm.runInContext("$('#search-query').value='com.google.android.gm';searchResults()",context);
+assert.ok(nodes.get('#search-results').innerHTML.includes('cohort=M07.5'));
 const portfolio=data.cohorts.flatMap(c=>c.candidates);
 assert.equal(portfolio.filter(a=>a.flutter).length,7);
 assert.equal(portfolio.filter(a=>a.abi==='ARM64').length,79);
@@ -96,11 +103,11 @@ assert.equal(issues.size,102);
 vm.runInContext("$('#search-query').value='org.fossify.math';searchResults()",context);
 assert.ok(nodes.get('#search-results').innerHTML.includes('#/development?cohort=M07'));
 assert.ok(!vm.runInContext('compatibility()',context).includes('10 candidate apps'));
-console.log('18 milestones, 10 cohorts, 100 distinct candidates, 102 issue links and candidate search checked.');
+console.log('18 milestones, 10 cohorts, 148 apps and 4 components, 102 issue links and candidate search checked.');
 if(process.argv[5]){
   const {roadmap:build}=await import('./update_roadmap.mjs');
   const root=process.argv[5];
-  assert.deepEqual(build(root),{cohorts:data.cohorts,googleTasks:data.googleTasks});
+  assert.deepEqual(build(root),{cohorts:data.cohorts,googleTasks:data.googleTasks,googleTargets:data.googleTargets});
   console.log('Matched task counts, issue IDs and candidates to Aether source files.');
 }
 const rows = vm.runInContext('graphicsRows()',context);

@@ -67,7 +67,19 @@ export function roadmap(root){
     assert.equal(candidates.length,10,id);
     return {id,title,goal,tasks:tasks(id),candidates};
   });
-  return {cohorts,googleTasks:tasks('M07.5')};
+  const excluded=new Set(['com.google.android.street','com.google.android.apps.walletnfcrel']);
+  const services=new Set(['com.google.android.gms','com.android.vending','com.google.android.gsf','com.google.android.webview']);
+  const labels={'com.android.vending':'Google Play Store','com.google.android.gsf':'Google Services Framework'};
+  const google=read('tasks/evidencias/187/disponibilidade.tsv').trim().split(/\r?\n/).slice(1)
+    .map(row=>row.split('\t')).filter(([,pkg])=>!excluded.has(pkg))
+    .map(([,pkg,,name])=>({package:pkg,name:labels[pkg]||name,type:services.has(pkg)?'Component':'Google ecosystem'}));
+  const selection=read('tasks/187-ecossistema-google.md').split('**Dez apps de fora do Google')[1].split('\n\n')[1];
+  const extras=selection.split('\n').slice(2).map(row=>{
+    const [,name,pkg]=row.split('|').map(x=>x.trim());
+    return {name,package:pkg,type:'Third-party app'};
+  });
+  assert.equal(extras.length,10);
+  return {cohorts,googleTasks:tasks('M07.5'),googleTargets:[...google,...extras]};
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){

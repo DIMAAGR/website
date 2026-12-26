@@ -3895,5 +3895,307 @@ window.AETHER_DATA = {
       64,
       "061-compatibilidade-4k.md"
     ]
+  ],
+  "googleTargets": [
+    {
+      "package": "com.google.android.calculator",
+      "name": "Calculator",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.deskclock",
+      "name": "Clock",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.calendar",
+      "name": "Google Calendar",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.contacts",
+      "name": "Contacts",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.keep",
+      "name": "Google Keep - Notes and lists",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.nbu.files",
+      "name": "Files by Google",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.tasks",
+      "name": "Google Tasks",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.translate",
+      "name": "Google Translate",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.authenticator2",
+      "name": "Google Authenticator",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.inputmethod.latin",
+      "name": "Gboard - the Google Keyboard",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.gm",
+      "name": "Gmail",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.docs",
+      "name": "Google Drive",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.docs.editors.docs",
+      "name": "Google Docs",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.docs.editors.sheets",
+      "name": "Google Sheets",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.docs.editors.slides",
+      "name": "Google Slides",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.photos",
+      "name": "Google Photos",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.subscriptions.red",
+      "name": "Google One",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.classroom",
+      "name": "Google Classroom",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.dynamite",
+      "name": "Google Chat",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.magazines",
+      "name": "Google News - Daily Headlines",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.youtube",
+      "name": "YouTube",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.youtube.music",
+      "name": "YouTube Music",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.youtube.creator",
+      "name": "YouTube Studio",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.youtube.kids",
+      "name": "YouTube Kids",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.videos",
+      "name": "Google TV",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.books",
+      "name": "Google Play Books & Audiobooks",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.cultural",
+      "name": "Google Arts & Culture",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.maps",
+      "name": "Google Maps",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.mapslite",
+      "name": "Google Maps Go",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.earth",
+      "name": "Google Earth",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.waze",
+      "name": "Waze Navigation & Live Traffic",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.android.chrome",
+      "name": "Google Chrome",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.googlequicksearchbox",
+      "name": "Google",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.bard",
+      "name": "Google Gemini",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.ar.lens",
+      "name": "Google Lens",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.googleassistant",
+      "name": "Google Assistant",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.labs.language.tailwind",
+      "name": "Gemini Notebook",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.tachyon",
+      "name": "Google Meet",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.messaging",
+      "name": "Google Messages",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.dialer",
+      "name": "Phone by Google",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.chromecast.app",
+      "name": "Google Home",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.adm",
+      "name": "Google’s Find Hub",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.apps.fitness",
+      "name": "Google Fit: Activity Tracking",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.fitbit.FitbitMobile",
+      "name": "Google Health (Fitbit)",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.projection.gearhead",
+      "name": "Android Auto",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.gms",
+      "name": "Google Play services",
+      "type": "Component"
+    },
+    {
+      "package": "com.android.vending",
+      "name": "Google Play Store",
+      "type": "Component"
+    },
+    {
+      "package": "com.google.android.gsf",
+      "name": "Google Services Framework",
+      "type": "Component"
+    },
+    {
+      "package": "com.google.android.play.games",
+      "name": "Google Play Games",
+      "type": "Google ecosystem"
+    },
+    {
+      "package": "com.google.android.webview",
+      "name": "Android System WebView",
+      "type": "Component"
+    },
+    {
+      "name": "VLC",
+      "package": "org.videolan.vlc",
+      "type": "Third-party app"
+    },
+    {
+      "name": "Material Files",
+      "package": "me.zhanghai.android.files",
+      "type": "Third-party app"
+    },
+    {
+      "name": "AntennaPod",
+      "package": "de.danoeh.antennapod",
+      "type": "Third-party app"
+    },
+    {
+      "name": "NewPipe",
+      "package": "org.schabi.newpipe",
+      "type": "Third-party app"
+    },
+    {
+      "name": "AnkiDroid",
+      "package": "com.ichi2.anki",
+      "type": "Third-party app"
+    },
+    {
+      "name": "Thunderbird",
+      "package": "net.thunderbird.android",
+      "type": "Third-party app"
+    },
+    {
+      "name": "Saber",
+      "package": "com.adilhanney.saber",
+      "type": "Third-party app"
+    },
+    {
+      "name": "Wikipedia",
+      "package": "org.wikipedia",
+      "type": "Third-party app"
+    },
+    {
+      "name": "F-Droid",
+      "package": "org.fdroid.fdroid",
+      "type": "Third-party app"
+    },
+    {
+      "name": "Signal",
+      "package": "org.thoughtcrime.securesms",
+      "type": "Third-party app"
+    }
   ]
 };
