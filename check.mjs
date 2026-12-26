@@ -27,7 +27,7 @@ vm.createContext(context);
 vm.runInContext(fs.readFileSync('dist/app.js','utf8'),context);
 context.fixtureData=data;
 vm.runInContext('DATA=fixtureData',context);
-const routes=['home()','compatibility()','downloads()','development()','performance()','showcase()','community()','report("")','docsPage("architecture")','appDetails("fixture-counter")','appDetails("org.wikipedia")','evidencePage()','notFound()'];
+const routes=['articlesPage()','home()','compatibility()','downloads()','development()','performance()','showcase()','community()','report("")','docsPage("architecture")','appDetails("fixture-counter")','appDetails("org.wikipedia")','evidencePage()','notFound()'];
 for(const route of routes){const html=vm.runInContext(route,context);assert.ok(html.length>160,route);assert.ok(!html.includes('undefined'),route);for(const m of html.matchAll(/src="assets\/([^"]+)"/g))assert.ok(fs.existsSync('dist/assets/'+m[1]),route+': '+m[1]);}
 vm.runInContext('filter.q="Counter";',context);assert.ok(vm.runInContext('filtered().length>=1',context));
 vm.runInContext('filter.q="unlikely-unknown";',context);assert.equal(vm.runInContext('filtered().length',context),0);
@@ -46,7 +46,7 @@ assert.ok(vm.runInContext('homeProof(DATA.apps.find(a=>a.id==="fixture-counter")
 assert.equal(shown.length,5);
 for(const a of shown){assert.ok(home.includes(`data-home-probe="${a.id}"`),a.id);assert.equal(a.images.length,a.captions.length);for(const i of a.images)assert.ok(fs.existsSync('dist/assets/'+i),i)}
 assert.ok(!home.includes('data-home-probe="fixture-'));}
-console.log('13 page templates, 3 filter cases, evidence classifications, 40 original/provenance icon records, and home demo switch markup checked.');
+console.log('14 page templates, 3 filter cases, evidence classifications, 40 original/provenance icon records, and home demo switch markup checked.');
 const snapshot = {window:{}};
 vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
@@ -152,3 +152,13 @@ for(const r of data.counterTrials) {
   assert.ok(!performance.includes("undefined</td>"));
   assert.ok(performance.includes((r.first_ms/1000).toFixed(2)+' s'));
 }
+
+const story=fs.readFileSync('dist/articles/zephyr/index.html','utf8');
+assert.ok(fs.readFileSync('dist/index.html','utf8').includes('href="#/articles"'));
+assert.ok(vm.runInContext('articlesPage()',context).includes('href="articles/zephyr/"'));
+vm.runInContext("$('#search-query').value='Zephyr';searchResults()",context);
+assert.ok(nodes.get('#search-results').innerHTML.includes('href="articles/zephyr/"'));
+assert.ok(story.includes('href="../../#/articles"'));
+assert.equal(story.match(/<h1>/g).length,1);
+assert.equal(story.match(/\/blob\/0d68360a/g).length,7);
+console.log('Articles navigation, Zephyr listing, search and references checked.');
