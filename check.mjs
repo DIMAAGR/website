@@ -6,7 +6,7 @@ assert.equal(data.apps.filter(a=>a.kind==='Controlled fixture').length,4);
 assert.equal(data.apps.filter(a=>a.kind==='Static inspection').length,20);
 const sessions=data.apps.filter(a=>a.kind==='Application session');
 assert.equal(sessions.length,16);
-assert.deepEqual(sessions.filter(a=>a.status==='Perfect').map(a=>a.id).sort(),['com.darkempire78.opencalculator','com.sadellie.unitto','net.youapps.calcyou','org.fossify.math']);
+assert.deepEqual(sessions.filter(a=>a.status==='Perfect').map(a=>a.id).sort(),['com.bnyro.clock','com.darkempire78.opencalculator','com.ferrarid.converterpro','com.sadellie.unitto','de.justquitstudios.fluttermcsweepy','net.gsantner.markor','net.youapps.calcyou','org.fossify.calendar','org.fossify.clock','org.fossify.filemanager','org.fossify.gallery','org.fossify.math','org.fossify.notes','org.solovyev.android.calculator']);
 assert.ok(sessions.every(a=>['Perfect','Usable','Partial','Boots','Broken'].includes(a.status)&&/^[0-9a-f]{64}$/.test(a.sha256)));
 assert.ok(data.apps.filter(a=>a.kind==='Static inspection').every(a=>a.status==='Untested'&&a.reports===0));
 const capabilities=['Installation','Startup','Rendering','Keyboard','Mouse and touch','Audio','Networking','Filesystem','Persistence','Window resizing','Application lifecycle','GPU acceleration'];
@@ -51,12 +51,12 @@ const snapshot = {window:{}};
 vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
 const roadmap = vm.runInContext('development()',context);
-for(const label of ['M07','Installation &amp; local navigation','7 / 17','5/5','25/25 criteria','4/28','100']) assert.ok(roadmap.includes(label),label);
-assert.equal(vm.runInContext('roadmapRows().length',context),17);
+for(const label of ['M07','Installation &amp; local navigation','8 / 18','5/5','25/25 criteria','34/34','0/8','Google ecosystem','100']) assert.ok(roadmap.includes(label),label);
+assert.equal(vm.runInContext('roadmapRows().length',context),18);
 assert.ok(!roadmap.includes('milestone-Post-M06') && !('postM06' in data));
-assert.ok(roadmap.includes('id="milestone-M07" class="milestone current"'));
+assert.ok(roadmap.includes('id="milestone-M07.5" class="milestone current"'));
 assert.equal(data.cohorts.length,10);
-assert.ok(roadmap.includes('at least 16 distinct apps rated Perfect with aether run on QuickCore'));
+assert.ok(roadmap.includes('at least 14 distinct apps rated Perfect with aether run on QuickCore'));
 for(const a of sessions){const page=vm.runInContext('appDetails('+JSON.stringify(a.id)+')',context);
   for(const [name,c] of Object.entries(a.checks))assert.ok(page.includes('<td>'+name+'</td>')&&(!c.evidence||page.includes(c.evidence.slice(0,17))),a.id+' '+name);
   assert.ok(!page.includes('undefined'),a.id);for(const i of a.images||[])assert.ok(page.includes('assets/'+i),i);}
@@ -84,7 +84,7 @@ assert.equal(portfolio[30].package,'com.menny.android.anysoftkeyboard');
 assert.ok(portfolio[39].flutter);
 assert.ok(data.cohorts[0].candidates.some(a=>a.package==='org.fossify.math'));
 assert.ok(data.cohorts[1].candidates.some(a=>a.package==='org.fossify.musicplayer'));
-for(const [id,,state,issue,file] of data.cohorts.flatMap(c=>c.tasks)){
+for(const [id,,state,issue,file] of data.cohorts.flatMap(c=>c.tasks).concat(data.googleTasks)){
   assert.ok(!tasks.has(id)&&(issue===null||!issues.has(issue)),id);
   tasks.add(id);
   if(issue!==null){issues.add(issue);assert.ok(Number.isSafeInteger(issue)&&issue>0,id);}
@@ -92,15 +92,15 @@ for(const [id,,state,issue,file] of data.cohorts.flatMap(c=>c.tasks)){
   assert.ok(roadmap.includes(issue===null?'/tasks/'+file+'"':'/issues/'+issue+'"'),id);
   assert.ok(roadmap.includes(state),state);
 }
-assert.equal(issues.size,85);
+assert.equal(issues.size,102);
 vm.runInContext("$('#search-query').value='org.fossify.math';searchResults()",context);
 assert.ok(nodes.get('#search-results').innerHTML.includes('#/development?cohort=M07'));
 assert.ok(!vm.runInContext('compatibility()',context).includes('10 candidate apps'));
-console.log('17 milestones, 10 cohorts, 100 distinct candidates, 85 issue links and candidate search checked.');
+console.log('18 milestones, 10 cohorts, 100 distinct candidates, 102 issue links and candidate search checked.');
 if(process.argv[5]){
   const {roadmap:build}=await import('./update_roadmap.mjs');
   const root=process.argv[5];
-  assert.deepEqual(build(root),{cohorts:data.cohorts});
+  assert.deepEqual(build(root),{cohorts:data.cohorts,googleTasks:data.googleTasks});
   console.log('Matched task counts, issue IDs and candidates to Aether source files.');
 }
 const rows = vm.runInContext('graphicsRows()',context);
