@@ -21,6 +21,21 @@ const states = [
   ['Planejada','Planned'],['Condicional','Conditional'],['Adiada','Deferred'],['Bloqueada','Blocked']
 ];
 
+const extraTitles = {
+  'AET-205':'Support installation by third-party apps',
+  'AET-225':'Zephyr 0.1: first version used alongside M07.5',
+  'AET-227':'GApps: read and inventory distributions',
+  'AET-228':'GApps: find the original of a repackaged APK',
+  'AET-229':'GApps: install, update and roll back as a group',
+  'AET-230':'GApps: system components without privileges',
+  'AET-231':'Original Play services as an unprivileged provider',
+  'AET-232':'GApps in the CLI and Aether Settings',
+  'AET-233':'GApps: MindTheGapps, NikGapps and BiTGApps',
+  'AET-234':'On-demand provider: the right process, one verification',
+  'AET-235':'Generic sharedUserId and signature rotation',
+  'AET-236':'4 KiB libraries in apps that do not extract them'
+};
+
 export function roadmap(root){
   const read=p=>fs.readFileSync(path.join(root,p),'utf8');
   const links=JSON.parse(read('.github/roadmap/issue-links.json'));
@@ -28,7 +43,8 @@ export function roadmap(root){
     const [number,title]=line.split('\t');
     return ['AET-'+number,title];
   }));
-  titles['AET-205'] ??= 'Support installation by third-party apps';
+  // English titles for tasks without a line in titles.tsv yet.
+  for(const [key,title] of Object.entries(extraTitles)) titles[key] ??= title;
   const tracker=read('MARCOS.md');
   const source=read('docs/roadmap/coortes-pos-m06.md');
   const packages=new Set(), issues=new Set();
@@ -69,7 +85,8 @@ export function roadmap(root){
   });
   const excluded=new Set(['com.google.android.street','com.google.android.apps.walletnfcrel']);
   const services=new Set(['com.google.android.gms','com.android.vending','com.google.android.gsf','com.google.android.webview']);
-  const labels={'com.android.vending':'Google Play Store','com.google.android.gsf':'Google Services Framework'};
+  const labels={'com.android.vending':'Google Play Store','com.google.android.gsf':'Google Services Framework',
+    'com.google.android.calculator':'Google Calculator','com.google.android.deskclock':'Google Clock','com.google.android.contacts':'Google Contacts'};
   const google=read('tasks/evidencias/187/disponibilidade.tsv').trim().split(/\r?\n/).slice(1)
     .map(row=>row.split('\t')).filter(([,pkg])=>!excluded.has(pkg))
     .map(([,pkg,,name])=>({package:pkg,name:labels[pkg]||name,type:services.has(pkg)?'Component':'Google ecosystem'}));

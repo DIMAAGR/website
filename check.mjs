@@ -3,10 +3,12 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 const data=JSON.parse(fs.readFileSync('dist/data.json','utf8'));
 assert.equal(data.apps.filter(a=>a.kind==='Controlled fixture').length,4);
-assert.equal(data.apps.filter(a=>a.kind==='Static inspection').length,20);
+assert.equal(data.apps.filter(a=>a.kind==='Static inspection').length,15);
+// The five inspected apps that later ran keep their inspection record.
+assert.deepEqual(data.apps.filter(a=>a.inspection).map(a=>a.id).sort(),['de.danoeh.antennapod','me.zhanghai.android.files','org.schabi.newpipe','org.videolan.vlc','org.wikipedia']);
 const sessions=data.apps.filter(a=>a.kind==='Application session');
-assert.equal(sessions.length,16);
-assert.deepEqual(sessions.filter(a=>a.status==='Perfect').map(a=>a.id).sort(),['com.bnyro.clock','com.darkempire78.opencalculator','com.ferrarid.converterpro','com.sadellie.unitto','de.justquitstudios.fluttermcsweepy','net.gsantner.markor','net.youapps.calcyou','org.fossify.calendar','org.fossify.clock','org.fossify.filemanager','org.fossify.gallery','org.fossify.math','org.fossify.notes','org.solovyev.android.calculator']);
+assert.equal(sessions.length,17);
+assert.deepEqual(sessions.filter(a=>a.status==='Perfect').map(a=>a.id).sort(),['com.bnyro.clock','com.darkempire78.opencalculator','com.ferrarid.converterpro','com.sadellie.unitto','de.justquitstudios.fluttermcsweepy','net.gsantner.markor','net.youapps.calcyou','org.fossify.calendar','org.fossify.clock','org.fossify.filemanager','org.fossify.gallery','org.fossify.math','org.fossify.notes','org.solovyev.android.calculator','org.videolan.vlc']);
 assert.ok(sessions.every(a=>['Perfect','Usable','Partial','Boots','Broken'].includes(a.status)&&/^[0-9a-f]{64}$/.test(a.sha256)));
 assert.ok(data.apps.filter(a=>a.kind==='Static inspection').every(a=>a.status==='Untested'&&a.reports===0));
 const capabilities=['Installation','Startup','Rendering','Keyboard','Mouse and touch','Audio','Networking','Filesystem','Persistence','Window resizing','Application lifecycle','GPU acceleration'];
@@ -19,7 +21,21 @@ for(const a of sessions){
     assert.ok(['Observed','Partial','Failed'].includes(c.result)?/^activity-[0-9a-f]{32}$/.test(c.evidence):c.evidence===undefined||/^activity-[0-9a-f]{32}$/.test(c.evidence),a.id+' '+name);
   }
 }
-assert.ok(data.apps.every(a=>a.kind==='Application session'||!a.checks));
+// M07.5: every target is listed, and only a recorded run gets a rating.
+const m075=data.apps.filter(a=>a.milestone==='M07.5'), laboratory=m075.filter(a=>a.kind==='Laboratory run');
+assert.deepEqual(m075.map(a=>a.package).sort(),data.googleTargets.map(a=>a.package).sort());
+assert.equal(new Set(data.apps.map(a=>a.id)).size,data.apps.length);
+assert.deepEqual(data.apps.filter(a=>a.status==='Perfect'&&a.kind!=='Application session'),[]);
+assert.equal(laboratory.length,11);
+for(const a of laboratory){
+  assert.ok(['Usable','Partial','Boots'].includes(a.status)&&a.build&&/^2026-12-\d\d$/.test(a.date),a.id);
+  assert.ok(a.reason.includes('laboratory')&&/^(tasks|docs)\/[\w./-]+\.md$/.test(a.source),a.id);
+  assert.deepEqual(Object.keys(a.checks),capabilities,a.id);
+  assert.ok(Object.values(a.checks).every(c=>['Observed','Partial','Failed','Not verified'].includes(c.result)&&c.note),a.id);
+}
+for(const a of m075.filter(a=>a.kind==='Planned target'))assert.ok(a.status==='Planned'&&!a.checks&&a.date==='—'&&!a.icon,a.id);
+assert.equal(m075.filter(a=>a.status==='Planned').length,48);
+assert.ok(data.apps.every(a=>['Application session','Laboratory run'].includes(a.kind)||!a.checks));
 const nodes=new Map();
 const fake=()=>({dataset:{},style:{},setAttribute(){},addEventListener(){},focus(){},classList:{toggle(){},remove(){}},querySelector(){return fake()},querySelectorAll(){return []}});
 const context={document:{documentElement:fake(),querySelector(s){if(!nodes.has(s))nodes.set(s,fake());return nodes.get(s)},addEventListener(){},querySelectorAll(){return []}},window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},fetch:()=>new Promise(()=>{}),URLSearchParams,console,clearTimeout,setTimeout};
@@ -31,14 +47,16 @@ const routes=['articlesPage()','home()','compatibility()','downloads()','develop
 for(const route of routes){const html=vm.runInContext(route,context);assert.ok(html.length>160,route);assert.ok(!html.includes('undefined'),route);for(const m of html.matchAll(/src="assets\/([^"]+)"/g))assert.ok(fs.existsSync('dist/assets/'+m[1]),route+': '+m[1]);}
 vm.runInContext('filter.q="Counter";',context);assert.ok(vm.runInContext('filtered().length>=1',context));
 vm.runInContext('filter.q="unlikely-unknown";',context);assert.equal(vm.runInContext('filtered().length',context),0);
-vm.runInContext('filter.q="";filter.kind="Static inspection";',context);assert.equal(vm.runInContext('filtered().length',context),20);
+vm.runInContext('filter.q="";filter.kind="Static inspection";',context);assert.equal(vm.runInContext('filtered().length',context),15);
+vm.runInContext('compatibility("milestone=M07.5")',context);assert.equal(vm.runInContext('filtered().length',context),60);
+vm.runInContext('compatibility("milestone=All")',context);assert.equal(vm.runInContext('filtered().length',context),data.apps.length);
 const sourced=data.apps.filter(a=>a.icon&&a.iconSource);
-assert.equal(sourced.length,40);
+assert.equal(sourced.length,44);
 assert.ok(sessions.every(a=>a.icon&&a.iconSource),'every session app has an icon');
 assert.equal(data.apps.filter(a=>a.iconSource==='Original APK launcher resource').length,2);
 {const origin=JSON.parse(fs.readFileSync('dist/icon-provenance.json','utf8'));for(const a of sourced)assert.ok(origin.some(o=>o.id===a.id&&o.source===a.iconSource&&(o.path||o.url)===a.icon),a.id)}
 assert.equal(data.apps.filter(a=>a.iconSource==='Original AOSP APK launcher resource').length,11);
-assert.equal(data.apps.filter(a=>a.iconSource==='F-Droid official app listing').length,22);
+assert.equal(data.apps.filter(a=>a.iconSource==='F-Droid official app listing').length,26);
 for(const a of sourced){if(a.icon.startsWith('assets/'))assert.ok(fs.existsSync('dist/'+a.icon),a.id);else assert.ok(a.icon.startsWith('https://f-droid.org/repo/'),a.id)}
 assert.equal(vm.runInContext('appIcon(DATA.apps.find(a=>a.id==="minecraft"))',context),'');
 assert.ok(vm.runInContext('homeProof(DATA.apps.find(a=>a.id==="fixture-counter"))',context).includes('counter-close.png'));
@@ -46,17 +64,20 @@ assert.ok(vm.runInContext('homeProof(DATA.apps.find(a=>a.id==="fixture-counter")
 assert.equal(shown.length,5);
 for(const a of shown){assert.ok(home.includes(`data-home-probe="${a.id}"`),a.id);assert.equal(a.images.length,a.captions.length);for(const i of a.images)assert.ok(fs.existsSync('dist/assets/'+i),i)}
 assert.ok(!home.includes('data-home-probe="fixture-'));}
-console.log('14 page templates, 3 filter cases, evidence classifications, 40 original/provenance icon records, and home demo switch markup checked.');
+console.log('14 page templates, 5 filter cases, evidence classifications, 44 original/provenance icon records, and home demo switch markup checked.');
 const snapshot = {window:{}};
 vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
 const roadmap = vm.runInContext('development()',context);
-for(const label of ['M07','Installation &amp; local navigation','8 / 18','5/5','25/25 criteria','34/34','0/8','Google ecosystem','148 distinct apps and 4 components']) assert.ok(roadmap.includes(label),label);
+for(const label of ['M07','Installation &amp; local navigation','8 / 18','5/5','25/25 criteria','34/34','0/19','Google ecosystem','148 distinct apps and 4 components']) assert.ok(roadmap.includes(label),label);
 assert.equal(vm.runInContext('roadmapRows().length',context),18);
 assert.ok(!roadmap.includes('milestone-Post-M06') && !('postM06' in data));
 assert.ok(roadmap.includes('id="milestone-M07.5" class="milestone current"'));
 assert.equal(data.cohorts.length,10);
 assert.ok(roadmap.includes('at least 14 distinct apps rated Perfect with aether run on QuickCore'));
+for(const a of m075.filter(a=>a.id!=='org.videolan.vlc')){const page=vm.runInContext('appDetails('+JSON.stringify(a.id)+')',context);
+  assert.ok(!page.includes('undefined')&&page.includes(a.reason.split("'")[0]),a.id);
+  if(a.kind==='Laboratory run')assert.ok(page.includes('not in the public beta'),a.id);}
 for(const a of sessions){const page=vm.runInContext('appDetails('+JSON.stringify(a.id)+')',context);
   for(const [name,c] of Object.entries(a.checks))assert.ok(page.includes('<td>'+name+'</td>')&&(!c.evidence||page.includes(c.evidence.slice(0,17))),a.id+' '+name);
   assert.ok(!page.includes('undefined'),a.id);for(const i of a.images||[])assert.ok(page.includes('assets/'+i),i);}
@@ -136,7 +157,8 @@ if (process.argv[3]) {
     const card = external.find(a=>a.id===pkg.name);
     assert.ok(card,pkg.name);
     assert.equal(pkg.admission,'blocked AET-062');
-    for (const key of ['package','version','sha256']) assert.equal(card[key],pkg[key],pkg.name);
+    assert.equal(card.package,pkg.package,pkg.name);
+    for (const key of ['version','sha256']) assert.equal((card.inspection||card)[key],pkg[key],pkg.name);
   }
   console.log('Matched external package IDs, versions, digests and admission to AET-118.');
 }
