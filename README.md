@@ -1,6 +1,6 @@
 # Aether portal
 
-A static, responsive engineering portal containing the December 28, 2026 roadmap, every M07.5 app with its current state, and rated third-party apps and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
+A static, responsive engineering portal containing the December 28, 2026 roadmap, every roadmap app with its current state, and rated third-party apps and Counter launch measurements alongside the December 16 M06 evidence. The original Rust runtime remains separate. The portal uses URL hash routes to support deep links without server rewrites, and vanilla HTML/CSS/JS for zero-build deployment.
 
 ## Serve
 
@@ -11,7 +11,7 @@ python3 -m http.server 8080
 
 ## Evidence
 
-Data is drawn from the local Aether repository's AET-118 inventory and graphical evidence, milestone tracker, and historical performance reports. Fixture results show their historical M06 scope. Third-party ratings come from AET-154. Only Perfect is final. The roadmap lists candidates separately from this evidence. The screenshot hero frames actual evidence images in illustrative window chrome, not an actual desktop capture. Original application icons are sourced from 11 locally inspected AOSP APKs, 2 third-party APKs and 26 package-specific entries in the signed F-Droid index. F-Droid images load from the official repository when online; unknown or failed icons are omitted. Five controlled Aether fixtures use the project mark. See `dist/icon-provenance.json` and `refresh_app_icons.py`. Documentation contains English summaries with links to source docs. There are no synthetic benchmark results.
+Data is drawn from the local Aether repository's AET-118 inventory and graphical evidence, milestone tracker, and historical performance reports. Fixture results show their historical M06 scope. Third-party ratings come from AET-154. Only Perfect is final. The roadmap lists candidates separately from this evidence. The screenshot hero frames actual evidence images in illustrative window chrome, not an actual desktop capture. Original application icons are sourced from 11 locally inspected AOSP APKs, 2 third-party APKs and 94 package-specific entries in the signed F-Droid index. Other icons use the address published by the Google Play listing of the same package. F-Droid and Google Play images load from their own servers when online. A letter stands in for an unknown or failed icon. Five controlled Aether fixtures use the project mark. See `dist/icon-provenance.json` and `refresh_app_icons.py`. Documentation contains English summaries with links to source docs. There are no synthetic benchmark results.
 
 Community reports are prepared locally, can be imported/exported as JSON, and open a GitHub issue draft. GitHub review and submission remain manual, including uploading attachments. The static site does not store a community database, automatically ingest later repository changes, or provide unreleased binaries or video recordings.
 
@@ -27,9 +27,9 @@ To update the isolated operation measurements from the post-M06 laboratory, run 
 
 The same command reads the seven adjacent public-*.jsonl files. The Counter table contains only supervised sessions with presentation receipts. The linked lab notes include failures and timing boundaries.
 
-## M07.5 apps
+## Roadmap apps
 
-From the portal directory run `node update_roadmap.mjs ..`, then `node update_apps.mjs ..`, then `python3 refresh_app_icons.py`. The second script holds the state of each laboratory run, with its source in the Aether repository. Edit it when a run changes that state. An app without a run is Planned. The ratings of laboratory runs are provisional and follow the definitions in the Aether README. Google apps have no icon.
+From the portal directory run `node update_roadmap.mjs ..`, then `node update_apps.mjs ..`, then `python3 refresh_play_icons.py`, then `python3 refresh_app_icons.py`. The second script holds the state of each laboratory run, with its source in the Aether repository. Edit it when a run changes that state. An app without a run is Planned. The ratings of laboratory runs are provisional and follow the definitions in the Aether README. `refresh_play_icons.py` reads one Google Play listing at a time, only for apps without another icon, and keeps the result in `play-icons.json`. Remove an entry there to read it again. No image is saved.
 
 ## Roadmap data
 

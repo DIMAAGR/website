@@ -22,7 +22,7 @@ for(const a of sessions){
   }
 }
 // M07.5: every target is listed, and only a recorded run gets a rating.
-const m075=data.apps.filter(a=>a.milestone==='M07.5'), laboratory=m075.filter(a=>a.kind==='Laboratory run');
+const m075=data.apps.filter(a=>a.milestones?.includes('M07.5')), laboratory=m075.filter(a=>a.kind==='Laboratory run');
 assert.deepEqual(m075.map(a=>a.package).sort(),data.googleTargets.map(a=>a.package).sort());
 assert.equal(new Set(data.apps.map(a=>a.id)).size,data.apps.length);
 assert.deepEqual(data.apps.filter(a=>a.status==='Perfect'&&a.kind!=='Application session'),[]);
@@ -33,9 +33,19 @@ for(const a of laboratory){
   assert.deepEqual(Object.keys(a.checks),capabilities,a.id);
   assert.ok(Object.values(a.checks).every(c=>['Observed','Partial','Failed','Not verified'].includes(c.result)&&c.note),a.id);
 }
-for(const a of m075.filter(a=>a.kind==='Planned target'))assert.ok(a.status==='Planned'&&!a.checks&&a.date==='—'&&!a.icon,a.id);
+for(const a of m075.filter(a=>a.kind==='Planned target'))assert.ok(a.status==='Planned'&&!a.checks&&a.date==='—',a.id);
 assert.equal(m075.filter(a=>a.status==='Planned').length,48);
 assert.ok(data.apps.every(a=>['Application session','Laboratory run'].includes(a.kind)||!a.checks));
+// Every roadmap target has exactly one card, which names all of its milestones.
+const targets=new Map();
+for(const [id,list] of [...data.cohorts.map(c=>[c.id,c.candidates]),['M07.5',data.googleTargets]])for(const t of list)targets.set(t.package,[...(targets.get(t.package)||[]),id]);
+assert.equal(targets.size,152);
+for(const [pkg,ids] of targets){const cards=data.apps.filter(a=>a.package===pkg);assert.equal(cards.length,1,pkg);assert.deepEqual([...cards[0].milestones].sort(),ids.sort(),pkg);}
+const roadmapCards=data.apps.filter(a=>a.milestones);
+assert.equal(roadmapCards.length,152);
+assert.equal(data.apps.length,175);
+assert.equal(roadmapCards.filter(a=>a.status==='Planned').length,122);
+assert.ok(data.apps.filter(a=>a.kind==='Planned target').every(a=>a.status==='Planned'&&!a.checks&&a.date==='—'&&a.milestones));
 const nodes=new Map();
 const fake=()=>({dataset:{},style:{},setAttribute(){},addEventListener(){},focus(){},classList:{toggle(){},remove(){}},querySelector(){return fake()},querySelectorAll(){return []}});
 const context={document:{documentElement:fake(),querySelector(s){if(!nodes.has(s))nodes.set(s,fake());return nodes.get(s)},addEventListener(){},querySelectorAll(){return []}},window:{addEventListener(){}},localStorage:{getItem(){return null},setItem(){}},location:{hash:''},fetch:()=>new Promise(()=>{}),URLSearchParams,console,clearTimeout,setTimeout};
@@ -49,22 +59,27 @@ vm.runInContext('filter.q="Counter";',context);assert.ok(vm.runInContext('filter
 vm.runInContext('filter.q="unlikely-unknown";',context);assert.equal(vm.runInContext('filtered().length',context),0);
 vm.runInContext('filter.q="";filter.kind="Static inspection";',context);assert.equal(vm.runInContext('filtered().length',context),15);
 vm.runInContext('compatibility("milestone=M07.5")',context);assert.equal(vm.runInContext('filtered().length',context),60);
+for(const c of data.cohorts){vm.runInContext('compatibility("milestone='+c.id+'")',context);assert.equal(vm.runInContext('filtered().length',context),10,c.id);}
 vm.runInContext('compatibility("milestone=All")',context);assert.equal(vm.runInContext('filtered().length',context),data.apps.length);
 const sourced=data.apps.filter(a=>a.icon&&a.iconSource);
-assert.equal(sourced.length,44);
+assert.equal(sourced.length,166);
 assert.ok(sessions.every(a=>a.icon&&a.iconSource),'every session app has an icon');
 assert.equal(data.apps.filter(a=>a.iconSource==='Original APK launcher resource').length,2);
 {const origin=JSON.parse(fs.readFileSync('dist/icon-provenance.json','utf8'));for(const a of sourced)assert.ok(origin.some(o=>o.id===a.id&&o.source===a.iconSource&&(o.path||o.url)===a.icon),a.id)}
 assert.equal(data.apps.filter(a=>a.iconSource==='Original AOSP APK launcher resource').length,11);
-assert.equal(data.apps.filter(a=>a.iconSource==='F-Droid official app listing').length,26);
-for(const a of sourced){if(a.icon.startsWith('assets/'))assert.ok(fs.existsSync('dist/'+a.icon),a.id);else assert.ok(a.icon.startsWith('https://f-droid.org/repo/'),a.id)}
-assert.equal(vm.runInContext('appIcon(DATA.apps.find(a=>a.id==="minecraft"))',context),'');
+assert.equal(data.apps.filter(a=>a.iconSource==='F-Droid official app listing').length,94);
+assert.equal(data.apps.filter(a=>a.iconSource==='Google Play listing').length,54);
+for(const a of sourced){if(a.icon.startsWith('assets/'))assert.ok(fs.existsSync('dist/'+a.icon),a.id);else if(a.iconSource==='Google Play listing'){assert.match(a.icon,/^https:\/\/play-lh\.googleusercontent\.com\/[\w\/-]+=s128$/);assert.equal(a.iconPage,'https://play.google.com/store/apps/details?id='+a.package);}else assert.ok(a.icon.startsWith('https://f-droid.org/repo/'),a.id)}
+// Without a sourced icon, a card shows a letter and no image.
+for(const a of data.apps.filter(a=>!a.icon)){const html=vm.runInContext('appIcon(DATA.apps.find(a=>a.id==='+JSON.stringify(a.id)+'))',context);assert.ok(html.includes('No icon available')&&!html.includes('<img'),a.id);}
+assert.ok(vm.runInContext('appIcon(DATA.apps.find(a=>a.id==="org.wikipedia"))',context).includes('alt="Wikipedia icon" loading="lazy"'));
+assert.ok(vm.runInContext('compatibility()',context).includes('not affiliated with them or endorsed by them'));
 assert.ok(vm.runInContext('homeProof(DATA.apps.find(a=>a.id==="fixture-counter"))',context).includes('counter-close.png'));
 {const home=vm.runInContext('home()',context),shown=sessions.filter(a=>a.images);
 assert.equal(shown.length,5);
 for(const a of shown){assert.ok(home.includes(`data-home-probe="${a.id}"`),a.id);assert.equal(a.images.length,a.captions.length);for(const i of a.images)assert.ok(fs.existsSync('dist/assets/'+i),i)}
 assert.ok(!home.includes('data-home-probe="fixture-'));}
-console.log('14 page templates, 5 filter cases, evidence classifications, 44 original/provenance icon records, and home demo switch markup checked.');
+console.log('14 page templates, 15 filter cases, evidence classifications, 175 cards, 166 original/provenance icon records, and home demo switch markup checked.');
 const snapshot = {window:{}};
 vm.runInNewContext(fs.readFileSync('dist/data.js','utf8'),snapshot);
 assert.deepEqual(JSON.parse(JSON.stringify(snapshot.window.AETHER_DATA)),data);
@@ -75,7 +90,7 @@ assert.ok(!roadmap.includes('milestone-Post-M06') && !('postM06' in data));
 assert.ok(roadmap.includes('id="milestone-M07.5" class="milestone current"'));
 assert.equal(data.cohorts.length,10);
 assert.ok(roadmap.includes('at least 14 distinct apps rated Perfect with aether run on QuickCore'));
-for(const a of m075.filter(a=>a.id!=='org.videolan.vlc')){const page=vm.runInContext('appDetails('+JSON.stringify(a.id)+')',context);
+for(const a of roadmapCards.filter(a=>['Laboratory run','Planned target'].includes(a.kind))){const page=vm.runInContext('appDetails('+JSON.stringify(a.id)+')',context);
   assert.ok(!page.includes('undefined')&&page.includes(a.reason.split("'")[0]),a.id);
   if(a.kind==='Laboratory run')assert.ok(page.includes('not in the public beta'),a.id);}
 for(const a of sessions){const page=vm.runInContext('appDetails('+JSON.stringify(a.id)+')',context);

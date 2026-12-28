@@ -1,4 +1,4 @@
-"""Export original APK launcher assets; use signed F-Droid catalog links for apps with adaptive vectors."""
+"""Export original APK launcher assets; link the signed F-Droid catalog, then the Google Play listing, for the rest."""
 from pathlib import Path
 import hashlib
 import json
@@ -11,6 +11,7 @@ dist = root / "dist"
 out = dist / "assets" / "app-icons"
 out.mkdir(exist_ok=True)
 data = json.loads((dist / "data.json").read_text())
+play = json.loads((root / "play-icons.json").read_text())
 catalog = json.loads((cache / "index-v2.json").read_text())
 source = catalog["repo"]["address"].rstrip("/")
 # Resource paths from aapt2 dump badging and dump resources, inspected from the cached Android 15 APKs.
@@ -55,17 +56,19 @@ for app in data["apps"]:
             app["iconBackground"] = bg
             app["iconAdaptive"] = True
         manifest.append(dict(id=app_id, source=app["iconSource"], resource=resource, apkSha256=app.get("sha256"), imageSha256=hashlib.sha256(contents).hexdigest(), background=bg, path=app["icon"]))
-    elif app.get("package") in catalog["packages"]:
-        icons = catalog["packages"][app["package"]].get("metadata", {}).get("icon", {})
-        item = icons.get("en-US") or next(iter(icons.values()), None)
-        if not item:
-            continue
+    elif item := (lambda icons: icons.get("en-US") or next(iter(icons.values()), None))(catalog["packages"].get(app["package"], {}).get("metadata", {}).get("icon", {})):
         # Exact icon path from the validated repository catalog, not a third-party search image.
         app["icon"] = source + urllib.parse.quote(item["name"], safe="/")
         app["iconSource"] = "F-Droid official app listing"
         app["iconPage"] = "https://f-droid.org/packages/" + app["package"] + "/"
         app["iconSha256"] = item["sha256"]
         manifest.append(dict(id=app_id, source=app["iconSource"], page=app["iconPage"], url=app["icon"], imageSha256=item["sha256"]))
+    elif play.get(app["package"], {}).get("icon"):
+        # Address published by the Google Play listing of this same package. See refresh_play_icons.py.
+        app["icon"] = play[app["package"]]["icon"]
+        app["iconSource"] = "Google Play listing"
+        app["iconPage"] = "https://play.google.com/store/apps/details?id=" + app["package"]
+        manifest.append(dict(id=app_id, source=app["iconSource"], page=app["iconPage"], url=app["icon"], checked=play[app["package"]]["checked"]))
     elif app["kind"] in ("Controlled fixture", "Planned fixture"):
         app["icon"] = "assets/aether-mark.png"
         app["iconSource"] = "Aether project mark (controlled fixture identifier)"

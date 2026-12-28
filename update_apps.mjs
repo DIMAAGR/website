@@ -1,4 +1,4 @@
-// Adds every M07.5 app to the catalogue with the state recorded in the Aether repository.
+// Adds every roadmap app to the catalogue with the state recorded in the Aether repository.
 // Run after update_roadmap.mjs and before refresh_app_icons.py.
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
@@ -77,7 +77,6 @@ for(const target of data.googleTargets){
   const app=known||{id:pkg,name:target.name,package:pkg,framework:'Unknown',version:'—',abi:[],date:'—',reports:0,origin:pkg==='org.thoughtcrime.securesms'?'Official site':'Google Play',category:groups[group[pkg]]||'Communication'};
   // The static inspection of 16 December stays on the entry when a later run replaces it.
   if(app.kind==='Static inspection') app.inspection={version:app.version,sha256:app.sha256,date:app.date};
-  app.milestone='M07.5';
   if(pkg==='org.videolan.vlc') Object.assign(app,vlc);
   else if(run){
     assert.ok(fs.existsSync(path.join(root,run.source)),run.source);
@@ -90,11 +89,42 @@ for(const target of data.googleTargets){
   } else Object.assign(app,{kind:'Planned target',status:'Planned',reason:planned[pkg]||'Selected for M07.5. Nobody has run it in Aether yet.'});
   added.push(app);
 }
+// Apps of the ten cohorts. One that already has a card keeps it, with its result.
+const themes={
+  Media:'vanilla auxio booming vinylmusicplayer voicerecorder timidityae transistor mpv aves jellyfin tuner',
+  Files:'amaze diskusage syncthingfork nextcloud documents',
+  Reading:'MjPdfReader mupdf koreader foobnix feeder ash.reader',
+  Productivity:'ttsutil keepass org.tasks uhabits xournal joplin paint davdroid anysoftkeyboard',
+  'App stores':'fdroid.nearby droidify',
+  Education:'phyphox bnyro.translate',
+  Utilities:'screenshottile fossify.camera barcodescanner CodeScanner opencamera sensorspot gadgetbridge kdeconnect',
+  Games:'unciv supertuxkart mindustry shatteredpixel',
+  Navigation:'compass organicmaps osmand streetcomplete blau opentracks owntracks runnerup trackbook gpscockpit oeffi',
+  Communication:'challegram simplex k9 fossify.phone faircode cheogram conversations vector.app fluffychat fossify.messages tusky',
+  'Web and AI':'fennec duckduckgo privacybrowser',
+  Development:'intentintercept caniwebview'
+};
+const cohortApps=[];
+for(const cohort of data.cohorts)for(const target of cohort.candidates){
+  if(added.some(a=>a.package===target.package)||data.apps.some(a=>a.package===target.package&&a.kind!=='Planned target')) continue;
+  const known=data.apps.find(a=>a.package===target.package);
+  const category=Object.keys(themes).find(k=>themes[k].split(' ').some(w=>target.package.includes(w)));
+  assert.ok(category,target.package);
+  cohortApps.push(Object.assign(known||{id:target.package,name:target.name,package:target.package},{category,framework:target.flutter?'Flutter':'Unknown',status:'Planned',kind:'Planned target',version:target.version,abi:target.abi==='ARM64'?['arm64-v8a']:[],date:'—',reports:0,origin:'F-Droid',reason:`Planned for ${cohort.id}. There is no recorded run in Aether.`}));
+}
 const order=['Perfect','Usable','Partial','Boots','Planned'];
-const moved=new Set(added);
+const moved=new Set([...added,...cohortApps]);
 const rest=data.apps.filter(a=>!moved.has(a)), at=rest.findLastIndex(a=>a.kind==='Application session')+1;
 rest.splice(at,0,...[...moved].sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status)));
 data.apps=rest;
+for(const app of data.apps){
+  delete app.milestone;delete app.milestones;
+  const listed=data.cohorts.filter(c=>c.candidates.some(t=>t.package===app.package)).map(c=>c.id);
+  if(data.googleTargets.some(t=>t.package===app.package)) listed.push('M07.5');
+  if(listed.length) app.milestones=listed.sort((a,b)=>Number(a.slice(1))-Number(b.slice(1)));
+}
+// Packages of the three cards outside the roadmap, confirmed by their Google Play listings.
+for(const [id,pkg] of [['minecraft','com.mojang.minecraftpe'],['genshin-impact','com.miHoYo.GenshinImpact'],['whatsapp','com.whatsapp']]) data.apps.find(a=>a.id===id).package=pkg;
 data.snapshot='2026-12-28';
 data.commits=execFileSync('git',['-C',root,'log','-8','--format=%h%x09%ad%x09%s','--date=short','origin/marco/m07.5'],{encoding:'utf8'}).trim().split('\n')
   .map(l=>{const [hash,date,subject]=l.split('\t');return {hash,date,subject};});

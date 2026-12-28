@@ -1,0 +1,296 @@
+{
+  "com.android.vending": {
+    "checked": "2026-12-28",
+    "error": "HTTP 404"
+  },
+  "com.google.android.gm": {
+    "checked": "2026-12-28",
+    "title": "Gmail",
+    "icon": "https://play-lh.googleusercontent.com/c6KD_8-GvnGRJA4lRQ4y5YnUa3-LOeYAS7ubw1jWyB9bmr6Kj6zzRvh2A5WBB-Vd3e6zhElmhDv07fCJx2Fc=s128"
+  },
+  "com.google.android.apps.docs": {
+    "checked": "2026-12-28",
+    "title": "Google Drive",
+    "icon": "https://play-lh.googleusercontent.com/chc-Fx3Qi3BisTZw1aOteYK_XkMHUiXKRbX2Hc8shyFI8pYt7DcyUPzVwLGJKIeKCKDD6nFVhEtUrIaEyzcnmA=s128"
+  },
+  "com.google.android.calculator": {
+    "checked": "2026-12-28",
+    "title": "Calculator",
+    "icon": "https://play-lh.googleusercontent.com/VBPoo5bxW4MYDd6pZLZ6W8XqyvubpatbvF55sYJaIzDqyMg2GK_tg3Nopo2rHAXc8NJMKPyL7RI8zoP_J6r8tmY=s128"
+  },
+  "com.google.android.deskclock": {
+    "checked": "2026-12-28",
+    "title": "Clock",
+    "icon": "https://play-lh.googleusercontent.com/EuxRXLT112vxErcVv9RH7qlZcO4nhnQ0gDMbnCWTgUTzCT0ahKah1HR6B3Xc2VYSD3wCG-bDmlJXwDWVn3in=s128"
+  },
+  "com.google.android.calendar": {
+    "checked": "2026-12-28",
+    "title": "Google Calendar",
+    "icon": "https://play-lh.googleusercontent.com/vEoqLbT_QkYcEaawWBRc22N6i98OUtOUpM1LmKdVs_xx7lCsUyFfV0ZiqoUXjMijUteiBhhN4K5MpoF96FRNOg=s128"
+  },
+  "com.google.android.contacts": {
+    "checked": "2026-12-28",
+    "title": "Contacts",
+    "icon": "https://play-lh.googleusercontent.com/Ojx9mA-MvK6RMsiLR9RqNuXldBBlFLGCBakylruyouG9L4GDadjgO4-T9CpbHpo4N7Y7YshMkcgdtPH48YFgSw=s128"
+  },
+  "com.google.android.keep": {
+    "checked": "2026-12-28",
+    "title": "Google Keep - Notes and lists",
+    "icon": "https://play-lh.googleusercontent.com/0AM0MfDO-MWUAKwg8vpbftm7GqvEW1JfLGHCgwsgIemF6hMW61XOVnnNDHCGeRMiYZtVaxV2M-AYoP_zMoJt6w=s128"
+  },
+  "com.google.android.apps.nbu.files": {
+    "checked": "2026-12-28",
+    "title": "Files by Google",
+    "icon": "https://play-lh.googleusercontent.com/cjyFg0ABFwOFdLf1GsCGRvOoAANqCnIsFCgwGe8g-FPVaQ5STxoqZAKQOph44Hlx-gO0GMx8AZC9AY1VUBiO=s128"
+  },
+  "com.google.android.apps.tasks": {
+    "checked": "2026-12-28",
+    "title": "Google Tasks",
+    "icon": "https://play-lh.googleusercontent.com/CHgl9nsIJn7g-QeUk-08KGHk0baiEsK3buBTVnOpatdFfF5HFzgbiGliR1lt8jRv29sYJQ0HQlDmlz544oMdDQ=s128"
+  },
+  "com.google.android.apps.authenticator2": {
+    "checked": "2026-12-28",
+    "title": "Google Authenticator",
+    "icon": "https://play-lh.googleusercontent.com/4qyuLCJkVpVfoIeu6b0ld6LkKzPHHby9ZilLbxhUZLK4f64o65oHGW-ZsuVe3LAWDVuIZpkQISmmVvA4-qnofw=s128"
+  },
+  "com.google.android.inputmethod.latin": {
+    "checked": "2026-12-28",
+    "title": "Gboard - the Google Keyboard",
+    "icon": "https://play-lh.googleusercontent.com/J4vZ82VsZjnsRsI6ckQFXlO36_52QJerqG5-HfLgHffS34I4EfoAFfNdbf6s4wBAsUEf8DOJVEDEHh5tzWbrnA=s128"
+  },
+  "com.google.android.apps.docs.editors.docs": {
+    "checked": "2026-12-28",
+    "title": "Google Docs",
+    "icon": "https://play-lh.googleusercontent.com/fzQ8TFqWZQ34NVL5veaXOFtymoGSVqI5YisBw3sgl6mc0AMKAGgKw5st2YMiSzTanSWbCDrmLipI7bD_epry=s128"
+  },
+  "com.google.android.apps.docs.editors.sheets": {
+    "checked": "2026-12-28",
+    "title": "Google Sheets",
+    "icon": "https://play-lh.googleusercontent.com/NjfIWrzr4KXjVVUpihoWNJ1ZFfDBqjr3l4lsrbXG9fcYNJlpiH4wCxFXrQsgqMt7fXgKCmk33mvI2arRyzo5hGY=s128"
+  },
+  "com.google.android.apps.docs.editors.slides": {
+    "checked": "2026-12-28",
+    "title": "Google Slides",
+    "icon": "https://play-lh.googleusercontent.com/xqxFEBjrkpXc_RtE9sPfOEftQmPS0KhFg3IHWyaYVS243dIEbQArz1xOhPgfF_s1NCHpVNBPeb5ykWU_LqyUDw=s128"
+  },
+  "com.google.android.apps.photos": {
+    "checked": "2026-12-28",
+    "title": "Google Photos",
+    "icon": "https://play-lh.googleusercontent.com/kErBTF4VcGwhtKbCr80Bs2R1lNZiYkHbKcf1i3ZF6dg_5LqDAlCI4wU-nzwvo7PAbxeBXM_tv1hc11gr4aIIW-Q=s128"
+  },
+  "com.google.android.apps.subscriptions.red": {
+    "checked": "2026-12-28",
+    "title": "Google One",
+    "icon": "https://play-lh.googleusercontent.com/pnaxOl9i4YnkYKGMYkH17y_hA_FJOZRahlRGHQaaEGuLwPme68AfPShN2na5dEGOsem3hEzFvWXMz62WPVx8=s128"
+  },
+  "com.google.android.apps.classroom": {
+    "checked": "2026-12-28",
+    "title": "Google Classroom",
+    "icon": "https://play-lh.googleusercontent.com/PNYNq4kPt-oJMEJb91DUYgsjMl9Ubx5KHP5c1UglZJd8FQWv0xvRL3mZdTvicuhaF0yQm00lV7RN0eAxUbkvQw=s128"
+  },
+  "com.google.android.apps.dynamite": {
+    "checked": "2026-12-28",
+    "title": "Google Chat",
+    "icon": "https://play-lh.googleusercontent.com/MfBDUGFOSiROvn2EpD2pPby2z-PwpXqX3QHfCfpaz_0_U1o6mJQxGLW0WrlLo847MvxDqo5fEF4MG2pzBbu9rw=s128"
+  },
+  "com.google.android.apps.magazines": {
+    "checked": "2026-12-28",
+    "title": "Google News - Daily Headlines",
+    "icon": "https://play-lh.googleusercontent.com/m2k0X_fhgmj2MjDn_9rStPF9ngsXMO-DsC1ZhG3bcYl7hvJ9rwAOo7cKs9j5wnl-RNuDh-sfCUtF2sYzjcgzIg=s128"
+  },
+  "com.google.android.youtube": {
+    "checked": "2026-12-28",
+    "title": "YouTube",
+    "icon": "https://play-lh.googleusercontent.com/QNmuZQc9I6Zbe3mWnSr0hycnENqGFCI5p3yE29Hkxtf22T0IWS6zTrpxULLyyjWpB7ONAXDsDQXnXcVWokl3eg=s128"
+  },
+  "com.google.android.apps.youtube.music": {
+    "checked": "2026-12-28",
+    "title": "YouTube Music",
+    "icon": "https://play-lh.googleusercontent.com/MyptZXmcCyF59phIWPsNCfHq6zSO_ojEdw_4rMYYWPOGdikSjqeOXcoszBZ053VYpINe5K7ZR9KV1nkFWgxdOw=s128"
+  },
+  "com.google.android.apps.youtube.creator": {
+    "checked": "2026-12-28",
+    "title": "YouTube Studio",
+    "icon": "https://play-lh.googleusercontent.com/K8GnnDIS4fSaanb_fdF0EpFKJnO4oxpORktNU-RexjJkvc3y_X4lF4z8twlbJl4nw7TSixCPB5KPrM8pmIn2ug=s128"
+  },
+  "com.google.android.apps.youtube.kids": {
+    "checked": "2026-12-28",
+    "title": "YouTube Kids",
+    "icon": "https://play-lh.googleusercontent.com/XmNSJLiwxfeoGwofbTZ37le-jDNAdZmHbVo7un7y2g-d-A3iD0LKUm1FMAgdURw8PFEiFh4Vv14u7q_nvET-=s128"
+  },
+  "com.google.android.videos": {
+    "checked": "2026-12-28",
+    "title": "Google TV",
+    "icon": "https://play-lh.googleusercontent.com/jd7E0ieztfPRN6GGZOv0626RJC5CzrrGJTSfrruPyIbagSy6yVDeAJIpcvBoQSyiTeZHP-c2yOOjjL9zSQ_yOw=s128"
+  },
+  "com.google.android.apps.books": {
+    "checked": "2026-12-28",
+    "title": "Google Play Books & Audiobooks",
+    "icon": "https://play-lh.googleusercontent.com/KQKRmi5uic0yjSl7rfXKRyDunmQP1d7kqsswnKM4QPkq8OtQtAYAqb7nKsLyQKq7QXD01s4EVpxfDK7G9gyzZQ=s128"
+  },
+  "com.google.android.apps.cultural": {
+    "checked": "2026-12-28",
+    "title": "Google Arts & Culture",
+    "icon": "https://play-lh.googleusercontent.com/5JCrWPekB83I0pbJOXVhEnghr0KaLoSpjNeIzDhNae_o28HZUZ51sDkGCv3JZEnsxVZ1QGSJ7CtbeUU4_9mf=s128"
+  },
+  "com.google.android.apps.maps": {
+    "checked": "2026-12-28",
+    "title": "Google Maps",
+    "icon": "https://play-lh.googleusercontent.com/B8pdO_2K5nBsF0g1h6dKwV_jQFLP-XombGDEQGtJT-mw1EUKCKJpa9lBGCF4rP_MwCsozSXyvI3z19g9R3J4=s128"
+  },
+  "com.google.android.apps.mapslite": {
+    "checked": "2026-12-28",
+    "title": "Google Maps Go",
+    "icon": "https://play-lh.googleusercontent.com/QbChsj3FLlSZC9FXGKXxc7ueNCfCep3H2dhEP-bBw7MAQHFKPGpKa25gZrUbqnpOQka12FzJxA9ZKzSiQiKYPg=s128"
+  },
+  "com.google.earth": {
+    "checked": "2026-12-28",
+    "title": "Google Earth",
+    "icon": "https://play-lh.googleusercontent.com/F1XopRE2Iz5J6RS8P4MxD3ERp71TvUxhTjbOLrGIYwkmos0JGTFZ54TQ-8fBJbWtK1XjCL_Md4GU_gpaD985_w=s128"
+  },
+  "com.waze": {
+    "checked": "2026-12-28",
+    "title": "Waze Navigation & Live Traffic",
+    "icon": "https://play-lh.googleusercontent.com/d4dltd4baeDGnfJD1H-ut68ERsIynfywij9zHRL7ioB-PJW3ENw-bFgg08KGPo8zQfSyRW36e58xhlqQ0pE1gg=s128"
+  },
+  "com.android.chrome": {
+    "checked": "2026-12-28",
+    "title": "Google Chrome",
+    "icon": "https://play-lh.googleusercontent.com/gbkzfC3R1fXcGR4Uag1uRSN_123Tpo_KxhVZFLFCatmthFuO1bzPczUomFtxI42YYEQMJeAaZuIFVrTF58gZYg=s128"
+  },
+  "com.google.android.googlequicksearchbox": {
+    "checked": "2026-12-28",
+    "title": "Google",
+    "icon": "https://play-lh.googleusercontent.com/xqk8hd6dMyffxE6iQa59cUt75EA-0YDvjnJlxH4z8W63-e5KwaWXbrNob6Q-OoH5SSDa78Y0I0YA3BB0zDVnB8w=s128"
+  },
+  "com.google.android.apps.bard": {
+    "checked": "2026-12-28",
+    "title": "Google Gemini",
+    "icon": "https://play-lh.googleusercontent.com/C64IqPWyFoCZzXVxXVl0Y6mliiNlG_sZJsqul-SBvk9ZL0wJHlU0Eho2wvsBHhho0FT5XQtH55RVGerIwXF_MA=s128"
+  },
+  "com.google.ar.lens": {
+    "checked": "2026-12-28",
+    "title": "Google Lens",
+    "icon": "https://play-lh.googleusercontent.com/kK7kVusKbtUcQJdL2EybMDDZWN0IVd4inFKi8nOaaNM6c_7oU-mKoHTbQReQ4ToH4_g3e_RIKt48I_DMq7kpfQ=s128"
+  },
+  "com.google.android.apps.googleassistant": {
+    "checked": "2026-12-28",
+    "title": "Google Assistant",
+    "icon": "https://play-lh.googleusercontent.com/NZ5UNeazssOfX6iP0JioUvnwKV_fb-DGOjgHVsnzXpC7XtORuGjnTXixXoUvEGhrR-gEU8aSuKkRVa9pTLgYjw=s128"
+  },
+  "com.google.android.apps.labs.language.tailwind": {
+    "checked": "2026-12-28",
+    "title": "Gemini Notebook",
+    "icon": "https://play-lh.googleusercontent.com/gQAp2_D_utKEdDI4Nr6_We5DAl2y7kPzoBKo8IE36rSDZyM_R5emL_t9zG4wHop8iMbFHzDVMlYKNTNSnzPCVw=s128"
+  },
+  "com.google.android.apps.tachyon": {
+    "checked": "2026-12-28",
+    "title": "Google Meet",
+    "icon": "https://play-lh.googleusercontent.com/G7KKIhzS9ZKa5iCVAkt1P8vXvVWPbaV9JjkMsgb4BcEjqov0TysngtuJ4jE17DYhi4wblu4UXJDWjr7SYgnZ6A=s128"
+  },
+  "com.google.android.apps.messaging": {
+    "checked": "2026-12-28",
+    "title": "Google Messages",
+    "icon": "https://play-lh.googleusercontent.com/Ndfiaudmk4fiveYNm5Gsnso8gFcvLeskQUdwgh9yNnOghIH0LN-Hth_yAMsY2TxN1u9jleiOX6Y81Wh5Vy5M=s128"
+  },
+  "com.google.android.dialer": {
+    "checked": "2026-12-28",
+    "title": "Phone by Google",
+    "icon": "https://play-lh.googleusercontent.com/Q8H3qzqdVjWtyUGYAK6DoDJBYbtSmfmnIPfB5mRKRq01aWiIVRIxvlgDx6mbvkzanEczMTWL_7Ak0sLwe5GCEA=s128"
+  },
+  "com.google.android.apps.chromecast.app": {
+    "checked": "2026-12-28",
+    "title": "Google Home",
+    "icon": "https://play-lh.googleusercontent.com/Y35Iso7Wf1by9qyzQ0971DtYaQooYt1k5cdDCuDu_pEP-1arRaIjpeUR9lOIoiK6hqgR6eklcWucoZbbZc1PlEA=s128"
+  },
+  "com.google.android.apps.adm": {
+    "checked": "2026-12-28",
+    "title": "Google’s Find Hub",
+    "icon": "https://play-lh.googleusercontent.com/i0_6dO_MWC1nkjIMdh3uPXrhbkxfAr5H5Nb7YIynV0W8kGhX2BWb0hH2gm-2Fp21CeEx6ZonAnwlkPDYOIyEAVs=s128"
+  },
+  "com.google.android.apps.fitness": {
+    "checked": "2026-12-28",
+    "title": "Google Fit: Activity Tracking",
+    "icon": "https://play-lh.googleusercontent.com/JX8RAoUFybCYzCLp5bNhqeXCmhqqzXf4sX81-XsokkOJXqZyw5N83wpzrtHlILhFBkFmuhhM51z9wSLXQrEa=s128"
+  },
+  "com.fitbit.FitbitMobile": {
+    "checked": "2026-12-28",
+    "title": "Google Health (Fitbit)",
+    "icon": "https://play-lh.googleusercontent.com/W1N5QAjSPsNwmwLo135MWqTnlCpkULVTVvf4eN_FekTOJ3gV53vi_lhxd3pk8oVXdUuqKPU8SkhA1iRnPzJeng=s128"
+  },
+  "com.google.android.projection.gearhead": {
+    "checked": "2026-12-28",
+    "title": "Android Auto",
+    "icon": "https://play-lh.googleusercontent.com/X-kF5QVTZJJ6UJ70OmFTJ8kt5wOC0cHoqqkR8rhVOC-f5CkajkdNGSWHVorx-9PQ9epCwg4eOPZ0UCOimXQipA=s128"
+  },
+  "com.google.android.gms": {
+    "checked": "2026-12-28",
+    "title": "Google Play services",
+    "icon": "https://play-lh.googleusercontent.com/D3ejn0q4icRCmBhgwYtWGc6yPoXoJ5BDFUrtPoehiVkI0T3_WX955zwqV_UNcgik93nz1rTQBkovz9woLs5EqA=s128"
+  },
+  "com.google.android.gsf": {
+    "checked": "2026-12-28",
+    "error": "HTTP 404"
+  },
+  "com.google.android.play.games": {
+    "checked": "2026-12-28",
+    "title": "Google Play Games",
+    "icon": "https://play-lh.googleusercontent.com/3YayGH2tGgjk5NcwpJh0vB16C_bEX9GJ5EmUWI4kuEMd8b3Nh3zAgUtxL7rRHmyeEFSvnd6Af0lCyqICjZah7w=s128"
+  },
+  "com.google.android.webview": {
+    "checked": "2026-12-28",
+    "title": "Android System WebView",
+    "icon": "https://play-lh.googleusercontent.com/VEAUJxC9ppzMhFqoGgJo7sxl47lg4V2wK6oqbkbJ6f60M6gW0cvqGmWsG5hqWQhTLBruCOFgcGTh9RdXIcsW=s128"
+  },
+  "org.thoughtcrime.securesms": {
+    "checked": "2026-12-28",
+    "title": "Signal Private Messenger",
+    "icon": "https://play-lh.googleusercontent.com/HXEs85Okatm4_lZMmCaLFk3iXQ6_lrr00i8nsxaqBRSy6VGnsP7F50dKUfrO37Sj0nxtzSjMpKbjgWh6d0PTyEA=s128"
+  },
+  "ch.blinkenlights.android.vanilla": {
+    "checked": "2026-12-28",
+    "error": "HTTP 404"
+  },
+  "com.poupa.vinylmusicplayer": {
+    "checked": "2026-12-28",
+    "title": "Vinyl Music Player",
+    "icon": "https://play-lh.googleusercontent.com/8X6UIrPGVgDjoJJ6IwyFHHzjUNUcSR2Exn_5s95kDONru5tXCR-sET11pcAjpiAfZSrWZXzzsK26aiI9JnoSVg=s128"
+  },
+  "com.xperia64.timidityae": {
+    "checked": "2026-12-28",
+    "error": "HTTP 404"
+  },
+  "com.google.android.diskusage": {
+    "checked": "2026-12-28",
+    "error": "HTTP 404"
+  },
+  "de.k3b.android.intentintercept": {
+    "checked": "2026-12-28",
+    "error": "HTTP 404"
+  },
+  "org.supertuxkart.stk": {
+    "checked": "2026-12-28",
+    "title": "SuperTuxKart",
+    "icon": "https://play-lh.googleusercontent.com/dlvztE6L9biI7XHHmncMU4bFhXzjJcuBzx598x4UKbUoeO8apk89hMTT0zFSIJioicLAxeI55qv2W4I6BiOWsw=s128"
+  },
+  "com.mojang.minecraftpe": {
+    "checked": "2026-12-28",
+    "title": "Minecraft: Dream it, Build it!",
+    "icon": "https://play-lh.googleusercontent.com/tI4StRSPVhpGJH5R013naszLUawOjao1ya8FvyaNO7XY_cJFHFqo1EFaEJv_7zz3rRJ5lEpLiw14ZqQLCOYc=s128"
+  },
+  "com.miHoYo.GenshinImpact": {
+    "checked": "2026-12-28",
+    "title": "Genshin Impact",
+    "icon": "https://play-lh.googleusercontent.com/YQqyKaXX-63krqsfIzUEJWUWLINxcb5tbS6QVySdxbS7eZV7YB2dUjUvX27xA0TIGtfxQ5v-tQjwlT5tTB-O=s128"
+  },
+  "com.whatsapp": {
+    "checked": "2026-12-28",
+    "title": "WhatsApp",
+    "icon": "https://play-lh.googleusercontent.com/Gqxk4T0uZsDwFp07DE-508hkyvcNmgFuRwPiwTEfF7D7OzGv1FdHDzEyMxNsSBZLOJlGpe3ULvVM2RgrRAlBqA=s128"
+  },
+  "com.google.android.apps.translate": {
+    "checked": "2026-12-28",
+    "title": "Google Translate",
+    "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphbY-92CbLrhxj4tazUcouHe-cxYDDUEjb5fLD41wA-Bl5c8AsP03MSra1tvMRKjknrnwkRODRYwyHFTH48D7XxdLQzRS9UI=s128"
+  }
+}
